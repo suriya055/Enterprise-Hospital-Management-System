@@ -1,0 +1,38 @@
+name: Build, Test & CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master, release/* ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore Dependencies
+        run: dotnet restore EnterpriseHospital.sln
+
+      - name: Verify Build (Treat Warnings As Errors)
+        run: dotnet build EnterpriseHospital.sln --no-restore -c Release
+
+      - name: Execute Unit & Integration Tests
+        run: dotnet test EnterpriseHospital.sln --no-build -c Release --verbosity normal
+
+      - name: Publish API Package Artifact
+        run: dotnet publish src/Backend/Hospital.Api/Hospital.Api.csproj -c Release -o ./publish/api
+
+      - name: Upload API Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: enterprise-hospital-api
+          path: ./publish/api

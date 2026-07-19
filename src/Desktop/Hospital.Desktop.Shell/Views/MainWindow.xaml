@@ -1,0 +1,60 @@
+<Window x:Class="Hospital.Desktop.Shell.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding ApplicationTitle}"
+        Height="720"
+        Width="1180"
+        MinHeight="600"
+        MinWidth="980"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel Background="{DynamicResource Hospital.Brush.WindowBackground}">
+    <Border DockPanel.Dock="Top"
+            Height="56"
+            Background="{DynamicResource Hospital.Brush.HeaderBackground}"
+            Padding="20,0">
+      <DockPanel LastChildFill="True">
+        <TextBlock Text="{Binding ApplicationTitle}"
+                   VerticalAlignment="Center"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   Foreground="{DynamicResource Hospital.Brush.HeaderText}" />
+        <TextBlock DockPanel.Dock="Right"
+                   Text="{Binding CurrentLocation}"
+                   VerticalAlignment="Center"
+                   Foreground="{DynamicResource Hospital.Brush.HeaderText}" />
+      </DockPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom"
+            Height="32"
+            Background="{DynamicResource Hospital.Brush.StatusBackground}"
+            Padding="16,0">
+      <TextBlock VerticalAlignment="Center"
+                 Foreground="{DynamicResource Hospital.Brush.MutedText}">
+        <Run Text="Ready" />
+        <Run Text=" | " />
+        <Run Text="{Binding BusyMessage}" />
+      </TextBlock>
+    </Border>
+
+    <Grid Margin="24">
+      <TabControl>
+        <TabItem Header="Login">
+          <Frame Source="/Hospital.Desktop.Shell;component/Views/Authentication/LoginView.xaml" />
+        </TabItem>
+        <TabItem Header="Forgot Password">
+          <Frame Source="/Hospital.Desktop.Shell;component/Views/Authentication/ForgotPasswordView.xaml" />
+        </TabItem>
+        <TabItem Header="Reset Password">
+          <Frame Source="/Hospital.Desktop.Shell;component/Views/Authentication/ResetPasswordView.xaml" />
+        </TabItem>
+        <TabItem Header="Change Password">
+          <Frame Source="/Hospital.Desktop.Shell;component/Views/Authentication/ChangePasswordView.xaml" />
+        </TabItem>
+        <TabItem Header="Session Expired">
+          <Frame Source="/Hospital.Desktop.Shell;component/Views/Authentication/SessionExpiredView.xaml" />
+        </TabItem>
+      </TabControl>
+    </Grid>
+  </DockPanel>
+</Window>

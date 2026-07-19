@@ -1,0 +1,54 @@
+<UserControl x:Class="Hospital.Desktop.Shell.Views.Inventory.InventoryWorkspaceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Hospital.Brush.Background}"
+             FontFamily="{DynamicResource Hospital.Font.Primary}">
+
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <StackPanel Grid.Row="0" Margin="0,0,0,16">
+      <TextBlock Style="{DynamicResource Hospital.Heading}" Text="Inventory &amp; Procurement Subsystem" />
+      <TextBlock Style="{DynamicResource Hospital.SubHeading}"
+                 Text="Warehouse stock level monitoring, batch expiry tracking, purchase order requisitions, goods receipts, and inter-department stock transfers." />
+    </StackPanel>
+
+    <!-- Search Toolbar -->
+    <DockPanel Grid.Row="1" Margin="0,0,0,16">
+      <Button Content="Search Catalog"
+              Style="{DynamicResource Hospital.Button.Primary}"
+              Command="{Binding SearchCommand}"
+              DockPanel.Dock="Right"
+              Width="160" />
+      <TextBox Style="{DynamicResource Hospital.Input}"
+               Text="{Binding SearchFilter, UpdateSourceTrigger=PropertyChanged}"
+               Width="320"
+               HorizontalAlignment="Left"
+               AutomationProperties.Name="Search inventory items" />
+    </DockPanel>
+
+    <!-- Inventory Items DataGrid -->
+    <DataGrid Grid.Row="2"
+              ItemsSource="{Binding InventoryItems}"
+              SelectedItem="{Binding SelectedItem}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="Horizontal"
+              HeadersVisibility="Column">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Item Code" Binding="{Binding ItemCode}" Width="140" />
+        <DataGridTextColumn Header="Item Name" Binding="{Binding ItemName}" Width="260" />
+        <DataGridTextColumn Header="Unit" Binding="{Binding UnitOfMeasure}" Width="90" />
+        <DataGridTextColumn Header="On Hand" Binding="{Binding QuantityOnHand}" Width="100" />
+        <DataGridTextColumn Header="Available" Binding="{Binding QuantityAvailable}" Width="100" />
+        <DataGridTextColumn Header="Reorder Level" Binding="{Binding ReorderLevel}" Width="110" />
+        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>

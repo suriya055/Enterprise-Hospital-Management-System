@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="..\..\..\src\Backend\Hospital.Api\Hospital.Api.csproj" />
+    <ProjectReference Include="..\..\..\src\Backend\Hospital.Application\Hospital.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\Backend\Hospital.Infrastructure\Hospital.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

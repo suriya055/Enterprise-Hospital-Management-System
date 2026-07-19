@@ -1,0 +1,52 @@
+<UserControl x:Class="Hospital.Desktop.Shell.Views.Laboratory.LabWorkspaceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Hospital.Brush.Background}"
+             FontFamily="{DynamicResource Hospital.Font.Primary}">
+
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <StackPanel Grid.Row="0" Margin="0,0,0,16">
+      <TextBlock Style="{DynamicResource Hospital.Heading}" Text="Laboratory Management System (LIS)" />
+      <TextBlock Style="{DynamicResource Hospital.SubHeading}"
+                 Text="Specimen accessioning desk, technician worklists, parameter result entry, pathologist dual verification, and critical result alerts." />
+    </StackPanel>
+
+    <!-- Search Toolbar -->
+    <DockPanel Grid.Row="1" Margin="0,0,0,16">
+      <Button Content="Search Worklist"
+              Style="{DynamicResource Hospital.Button.Primary}"
+              Command="{Binding SearchCommand}"
+              DockPanel.Dock="Right"
+              Width="160" />
+      <TextBox Style="{DynamicResource Hospital.Input}"
+               Text="{Binding SearchFilter, UpdateSourceTrigger=PropertyChanged}"
+               Width="320"
+               HorizontalAlignment="Left"
+               AutomationProperties.Name="Search lab orders" />
+    </DockPanel>
+
+    <!-- Lab Orders DataGrid -->
+    <DataGrid Grid.Row="2"
+              ItemsSource="{Binding LabOrders}"
+              SelectedItem="{Binding SelectedLabOrder}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="Horizontal"
+              HeadersVisibility="Column">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Lab Order #" Binding="{Binding LabOrderNumber}" Width="150" />
+        <DataGridTextColumn Header="Test Category" Binding="{Binding TestCategoryName}" Width="250" />
+        <DataGridTextColumn Header="Priority" Binding="{Binding Priority}" Width="100" />
+        <DataGridTextColumn Header="Ordered At" Binding="{Binding OrderedAt, StringFormat=\{0:yyyy-MM-dd HH:mm\}}" Width="150" />
+        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>

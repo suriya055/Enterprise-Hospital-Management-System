@@ -1,0 +1,85 @@
+<UserControl x:Class="Hospital.Desktop.Shell.Views.Notification.NotificationWorkspaceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Hospital.Brush.Background}"
+             FontFamily="{DynamicResource Hospital.Font.Primary}">
+
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <DockPanel Grid.Row="0" Margin="0,0,0,20">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <Button Content="Retry Selected (DLQ)"
+                Style="{DynamicResource Hospital.Button.Secondary}"
+                Command="{Binding RetryDlqCommand}"
+                Width="160" Margin="0,0,12,0" />
+        <Button Content="Refresh Hub Logs"
+                Style="{DynamicResource Hospital.Button.Primary}"
+                Command="{Binding RefreshCommand}"
+                Width="160" />
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Style="{DynamicResource Hospital.Heading}" Text="Notifications &amp; Integrations Hub" />
+        <TextBlock Style="{DynamicResource Hospital.SubHeading}"
+                   Text="Multi-channel messaging dispatches (Email, SMS, Push, Webhooks), retry engine with DLQ management, and HL7/FHIR clinical integrations." />
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Content Workspace -->
+    <TabControl Grid.Row="1" Background="{DynamicResource Hospital.Brush.Surface}">
+      <TabItem Header="Outbound Notifications">
+        <DataGrid ItemsSource="{Binding Notifications}"
+                  SelectedItem="{Binding SelectedNotification}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  Margin="12">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Recipient" Binding="{Binding RecipientContact}" Width="180" />
+            <DataGridTextColumn Header="Channel" Binding="{Binding Channel}" Width="90" />
+            <DataGridTextColumn Header="Template Code" Binding="{Binding TemplateCode}" Width="180" />
+            <DataGridTextColumn Header="Subject" Binding="{Binding Subject}" Width="*" />
+            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100" />
+            <DataGridTextColumn Header="Attempts" Binding="{Binding DeliveryAttemptsCount}" Width="80" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </TabItem>
+
+      <TabItem Header="Notification Templates">
+        <DataGrid ItemsSource="{Binding Templates}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  Margin="12">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="200" />
+            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="180" />
+            <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="120" />
+            <DataGridTextColumn Header="Default Channel" Binding="{Binding DefaultChannel}" Width="120" />
+            <DataGridTextColumn Header="Subject Template" Binding="{Binding SubjectTemplate}" Width="*" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </TabItem>
+
+      <TabItem Header="HL7 / FHIR Integrations">
+        <DataGrid ItemsSource="{Binding Hl7Messages}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  Margin="12">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Protocol" Binding="{Binding Protocol}" Width="100" />
+            <DataGridTextColumn Header="Message Type" Binding="{Binding MessageType}" Width="140" />
+            <DataGridTextColumn Header="Processed" Binding="{Binding IsProcessed}" Width="90" />
+            <DataGridTextColumn Header="Processed At" Binding="{Binding ProcessedAt, StringFormat=\{0:yyyy-MM-dd HH:mm\}}" Width="140" />
+            <DataGridTextColumn Header="Raw Payload Header" Binding="{Binding MessagePayload}" Width="*" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>

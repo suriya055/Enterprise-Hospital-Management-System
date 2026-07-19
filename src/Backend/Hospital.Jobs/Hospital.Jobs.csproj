@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Hangfire.AspNetCore" />
+    <ProjectReference Include="..\Hospital.Application\Hospital.Application.csproj" />
+  </ItemGroup>
+</Project>

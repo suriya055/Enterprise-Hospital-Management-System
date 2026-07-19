@@ -1,0 +1,33 @@
+# Visual Studio / .NET Build Outputs
+bin/
+obj/
+publish/
+logs/
+.tools/
+.codex/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Environment & Secret Override Files
+.env
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Local.json
+*.pem
+*.pfx
+*.crt
+
+# IDE & Editor Scratch Files
+.vs/
+.idea/
+*.swp
+*~
+
+# OS Generated Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+[Dd]esktop.ini
+$RECYCLE.BIN/

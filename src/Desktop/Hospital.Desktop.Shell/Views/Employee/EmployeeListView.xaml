@@ -1,0 +1,52 @@
+<UserControl x:Class="Hospital.Desktop.Shell.Views.Employee.EmployeeListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Hospital.Brush.Background}"
+             FontFamily="{DynamicResource Hospital.Font.Primary}">
+
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <StackPanel Grid.Row="0" Margin="0,0,0,16">
+      <TextBlock Style="{DynamicResource Hospital.Heading}" Text="User &amp; Employee Management" />
+      <TextBlock Style="{DynamicResource Hospital.SubHeading}"
+                 Text="Manage hospital staff personnel, assignments, professional credentials, and linked user identities." />
+    </StackPanel>
+
+    <!-- Search Toolbar -->
+    <DockPanel Grid.Row="1" Margin="0,0,0,16">
+      <Button Content="Search Workforce"
+              Style="{DynamicResource Hospital.Button.Primary}"
+              Command="{Binding SearchCommand}"
+              DockPanel.Dock="Right"
+              Width="160" />
+      <TextBox Style="{DynamicResource Hospital.Input}"
+               Text="{Binding SearchFilter, UpdateSourceTrigger=PropertyChanged}"
+               Width="320"
+               HorizontalAlignment="Left"
+               AutomationProperties.Name="Search workforce" />
+    </DockPanel>
+
+    <!-- Employee Grid -->
+    <DataGrid Grid.Row="2"
+              ItemsSource="{Binding Employees}"
+              SelectedItem="{Binding SelectedEmployee}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="Horizontal"
+              HeadersVisibility="Column">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Employee #" Binding="{Binding EmployeeNumber}" Width="140" />
+        <DataGridTextColumn Header="Full Name" Binding="{Binding FullName}" Width="200" />
+        <DataGridTextColumn Header="Official Email" Binding="{Binding OfficialEmail}" Width="220" />
+        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120" />
+        <DataGridTextColumn Header="Join Date" Binding="{Binding JoinDate, StringFormat=\{0:yyyy-MM-dd\}}" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,139 @@
+using System.Text;
+using Asp.Versioning;
+using Hangfire;
+using Hospital.Api.Appointment;
+using Hospital.Api.Authentication;
+using Hospital.Api.Authorization;
+using Hospital.Api.Billing;
+using Hospital.Api.Doctor;
+using Hospital.Api.EMR;
+using Hospital.Api.Employee;
+using Hospital.Api.Inventory;
+using Hospital.Api.Laboratory;
+using Hospital.Api.MasterData;
+using Hospital.Api.Middleware;
+using Hospital.Api.Notification;
+using Hospital.Api.Patient;
+using Hospital.Api.Pharmacy;
+using Hospital.Api.Reporting;
+using Hospital.Application;
+using Hospital.Application.Authentication.Models;
+using Hospital.Infrastructure;
+using Hospital.Infrastructure.Configuration;
+using Hospital.Jobs;
+using Hospital.Observability.Logging;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using Serilog;
+
+Log.Logger = SerilogBootstrapper.CreateBootstrapLogger();
+
+try
+{
+    WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+
+    builder.Host.UseSerilog((context, services, configuration) =>
+    {
+        configuration
+            .ReadFrom.Configuration(context.Configuration)
+            .ReadFrom.Services(services)
+            .Enrich.FromLogContext()
+            .Enrich.WithMachineName()
+            .Enrich.WithProcessId()
+            .Enrich.WithThreadId()
+            .WriteTo.Console()
+            .WriteTo.File("logs/api-.log", rollingInterval: RollingInterval.Day);
+    });
+
+    builder.Services.AddApplication(builder.Configuration);
+    builder.Services.AddInfrastructure(builder.Configuration);
+    builder.Services.AddJobFoundation();
+
+    builder.Services.AddProblemDetails();
+    builder.Services.AddEndpointsApiExplorer();
+    builder.Services.AddSwaggerGen();
+    AuthenticationOptions authenticationOptions = builder.Configuration.GetSection(AuthenticationOptions.SectionName).Get<AuthenticationOptions>()
+        ?? new AuthenticationOptions();
+    builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddJwtBearer(jwt =>
+        {
+            jwt.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidIssuer = authenticationOptions.Jwt.Issuer,
+                ValidateAudience = true,
+                ValidAudience = authenticationOptions.Jwt.Audience,
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(authenticationOptions.Jwt.SigningKey)),
+                ValidateLifetime = true,
+                ClockSkew = TimeSpan.FromSeconds(30),
+            };
+        });
+    builder.Services.AddAuthorization();
+    builder.Services.AddApiVersioning(options =>
+    {
+        options.DefaultApiVersion = new ApiVersion(1, 0);
+        options.AssumeDefaultVersionWhenUnspecified = true;
+        options.ReportApiVersions = true;
+    });
+
+    WebApplication app = builder.Build();
+
+    app.UseSerilogRequestLogging();
+    app.UseMiddleware<CorrelationIdMiddleware>();
+    app.UseMiddleware<GlobalExceptionMiddleware>();
+
+    if (app.Environment.IsDevelopment())
+    {
+        app.UseSwagger();
+        app.UseSwaggerUI();
+    }
+
+    app.UseHttpsRedirection();
+    app.UseAuthentication();
+    app.UseAuthorization();
+
+    app.MapHealthChecks("/health");
+    app.MapAuthenticationEndpoints();
+    app.MapAuthorizationEndpoints();
+    app.MapMasterDataEndpoints();
+    app.MapEmployeeEndpoints();
+    app.MapPatientEndpoints();
+    app.MapDoctorEndpoints();
+    app.MapAppointmentEndpoints();
+    app.MapEmrEndpoints();
+    app.MapLaboratoryEndpoints();
+    app.MapPharmacyEndpoints();
+    app.MapBillingEndpoints();
+    app.MapInventoryEndpoints();
+    app.MapReportingEndpoints();
+    app.MapNotificationEndpoints();
+    app.MapGet("/health/version", () => Results.Ok(new
+    {
+        Name = "Enterprise Hospital Management System API",
+        Version = "0.16.0",
+        Status = "Authentication, RBAC, Master Data, Employee, Patient, Doctor, Appointment, EMR, Laboratory, Pharmacy, Billing, Inventory, Reporting & Notification Systems Ready",
+    }))
+    .WithName("Version");
+
+    var hangfireOptions = app.Configuration.GetSection(HangfireOptions.SectionName).Get<HangfireOptions>()
+        ?? new HangfireOptions();
+    if (hangfireOptions.Enabled)
+    {
+        app.MapHangfireDashboard(hangfireOptions.DashboardPath);
+    }
+
+    app.Run();
+}
+catch (Exception exception)
+{
+    Log.Fatal(exception, "API host terminated unexpectedly.");
+}
+finally
+{
+    Log.CloseAndFlush();
+}
+
+public partial class Program
+{
+}

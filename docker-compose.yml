@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  hospital-api:
+    image: enterprise-hospital-api:0.17.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hospital-api
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__PostgreSQL=Host=hospital-postgres;Port=5432;Database=enterprise_hospital_db;Username=hospital_admin;Password=SecurePassword123!
+      - Redis__Configuration=hospital-redis:6379
+    depends_on:
+      - hospital-postgres
+      - hospital-redis
+
+  hospital-postgres:
+    image: postgres:16-alpine
+    container_name: hospital-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: enterprise_hospital_db
+      POSTGRES_USER: hospital_admin
+      POSTGRES_PASSWORD: SecurePassword123!
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  hospital-redis:
+    image: redis:7.2-alpine
+    container_name: hospital-redis
+    ports:
+      - "6379:6379"
+
+  hospital-prometheus:
+    image: prom/prometheus:v2.50.0
+    container_name: hospital-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+
+  hospital-grafana:
+    image: grafana/grafana:10.3.0
+    container_name: hospital-grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - hospital-prometheus
+
+volumes:
+  pgdata:

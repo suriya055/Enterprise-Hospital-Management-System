@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <TargetFramework>net8.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <ProjectReference Include="..\Hospital.Desktop.Shared\Hospital.Desktop.Shared.csproj" />
+    <ProjectReference Include="..\Hospital.Desktop.Infrastructure\Hospital.Desktop.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

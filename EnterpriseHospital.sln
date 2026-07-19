@@ -1,0 +1,96 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.SharedKernel", "src\Shared\Hospital.SharedKernel\Hospital.SharedKernel.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.Contracts", "src\Shared\Hospital.Contracts\Hospital.Contracts.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.Observability", "src\Shared\Hospital.Observability\Hospital.Observability.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.Domain", "src\Backend\Hospital.Domain\Hospital.Domain.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F004}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.Application", "src\Backend\Hospital.Application\Hospital.Application.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F005}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.Infrastructure", "src\Backend\Hospital.Infrastructure\Hospital.Infrastructure.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F006}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.Jobs", "src\Backend\Hospital.Jobs\Hospital.Jobs.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F007}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.Api", "src\Backend\Hospital.Api\Hospital.Api.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F008}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.Desktop.Shared", "src\Desktop\Hospital.Desktop.Shared\Hospital.Desktop.Shared.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F009}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.Desktop.Infrastructure", "src\Desktop\Hospital.Desktop.Infrastructure\Hospital.Desktop.Infrastructure.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F010}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.Desktop.Shell", "src\Desktop\Hospital.Desktop.Shell\Hospital.Desktop.Shell.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F011}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.Desktop.App", "src\Desktop\Hospital.Desktop.App\Hospital.Desktop.App.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F012}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.UnitTests", "tests\Unit\Hospital.UnitTests\Hospital.UnitTests.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F013}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.IntegrationTests", "tests\Integration\Hospital.IntegrationTests\Hospital.IntegrationTests.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F014}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0E227302-7E7E-42A2-82BC-A3B20E33F001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F004}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F005}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F005}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F005}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F005}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F006}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F006}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F006}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F006}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F007}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F007}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F007}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F007}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F008}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F008}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F008}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F008}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F009}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F009}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F009}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F009}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F010}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F010}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F010}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F010}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F011}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F011}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F011}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F011}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F012}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F012}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F012}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F013}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F013}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F013}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F013}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F014}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F014}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F014}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E227302-7E7E-42A2-82BC-A3B20E33F014}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

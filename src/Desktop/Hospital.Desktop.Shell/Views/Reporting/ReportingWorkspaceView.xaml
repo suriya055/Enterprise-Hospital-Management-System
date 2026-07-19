@@ -1,0 +1,75 @@
+<UserControl x:Class="Hospital.Desktop.Shell.Views.Reporting.ReportingWorkspaceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Hospital.Brush.Background}"
+             FontFamily="{DynamicResource Hospital.Font.Primary}">
+
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <DockPanel Grid.Row="0" Margin="0,0,0,20">
+      <Button Content="Refresh Executive KPIs"
+              Style="{DynamicResource Hospital.Button.Primary}"
+              Command="{Binding RefreshCommand}"
+              DockPanel.Dock="Right"
+              Width="180" />
+      <StackPanel>
+        <TextBlock Style="{DynamicResource Hospital.Heading}" Text="Reporting &amp; Analytics Subsystem" />
+        <TextBlock Style="{DynamicResource Hospital.SubHeading}"
+                   Text="Executive dashboards, clinical quality indicators, operational wait times, financial revenue &amp; AR aging, and supply chain intelligence." />
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Executive KPI Cards Grid -->
+    <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,24">
+      <Border Background="{DynamicResource Hospital.Brush.Surface}" CornerRadius="8" Padding="16" Margin="0,0,12,0">
+        <StackPanel>
+          <TextBlock Text="Total Encounters" Foreground="{DynamicResource Hospital.Brush.TextSecondary}" FontSize="12" />
+          <TextBlock Text="{Binding ExecutiveDashboard.TotalEncounters}" FontSize="24" FontWeight="Bold" Margin="0,4,0,0" />
+          <TextBlock Text="Monthly Volume" Foreground="{DynamicResource Hospital.Brush.TextSecondary}" FontSize="11" Margin="0,2,0,0" />
+        </StackPanel>
+      </Border>
+
+      <Border Background="{DynamicResource Hospital.Brush.Surface}" CornerRadius="8" Padding="16" Margin="0,0,12,0">
+        <StackPanel>
+          <TextBlock Text="Appointment Occupancy" Foreground="{DynamicResource Hospital.Brush.TextSecondary}" FontSize="12" />
+          <TextBlock Text="{Binding ExecutiveDashboard.AppointmentOccupancyRate, StringFormat=\{0:N1\}%}" FontSize="24" FontWeight="Bold" Margin="0,4,0,0" />
+          <TextBlock Text="Capacity Utilization" Foreground="{DynamicResource Hospital.Brush.TextSecondary}" FontSize="11" Margin="0,2,0,0" />
+        </StackPanel>
+      </Border>
+
+      <Border Background="{DynamicResource Hospital.Brush.Surface}" CornerRadius="8" Padding="16" Margin="0,0,12,0">
+        <StackPanel>
+          <TextBlock Text="Total Revenue Billed" Foreground="{DynamicResource Hospital.Brush.TextSecondary}" FontSize="12" />
+          <TextBlock Text="{Binding ExecutiveDashboard.TotalBilledAmount, StringFormat=$\{0:N2\}}" FontSize="24" FontWeight="Bold" Margin="0,4,0,0" />
+          <TextBlock Text="Gross Monthly Billing" Foreground="{DynamicResource Hospital.Brush.TextSecondary}" FontSize="11" Margin="0,2,0,0" />
+        </StackPanel>
+      </Border>
+
+      <Border Background="{DynamicResource Hospital.Brush.Surface}" CornerRadius="8" Padding="16">
+        <StackPanel>
+          <TextBlock Text="Inventory Turnover" Foreground="{DynamicResource Hospital.Brush.TextSecondary}" FontSize="12" />
+          <TextBlock Text="{Binding ExecutiveDashboard.InventoryTurnoverRate, StringFormat=\{0:N1\}x}" FontSize="24" FontWeight="Bold" Margin="0,4,0,0" />
+          <TextBlock Text="Supply Chain Velocity" Foreground="{DynamicResource Hospital.Brush.TextSecondary}" FontSize="11" Margin="0,2,0,0" />
+        </StackPanel>
+      </Border>
+    </UniformGrid>
+
+    <!-- Details View Area -->
+    <Border Grid.Row="2" Background="{DynamicResource Hospital.Brush.Surface}" CornerRadius="8" Padding="20">
+      <StackPanel>
+        <TextBlock Text="Domain KPI Summary Overview" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+        <TextBlock Text="Reporting Projections &amp; Metric Aggregations:" FontWeight="Medium" />
+        <TextBlock Text="{Binding ClinicalKpis.PeriodName, StringFormat=Clinical Encounters Period: \{0\}}" Margin="0,4,0,0" />
+        <TextBlock Text="{Binding FinancialKpis.TotalCollectedAmount, StringFormat=Total Collections: $\{0:N2\}}" Margin="0,4,0,0" />
+        <TextBlock Text="{Binding OperationalKpis.AverageLabTurnaroundMinutes, StringFormat=Average Lab Turnaround Time: \{0:N1\} mins}" Margin="0,4,0,0" />
+        <TextBlock Text="{Binding SupplyChainKpis.ExpiryLossValue, StringFormat=Expiry Loss Value: $\{0:N2\}}" Margin="0,4,0,0" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>
