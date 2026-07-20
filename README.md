@@ -29,7 +29,9 @@ dotnet build EnterpriseHospital.sln
 dotnet run --project src/Backend/Hospital.Api/Hospital.Api.csproj
 ```
 
-The API starts on `https://localhost:5001`. Access Swagger UI at `https://localhost:5001/swagger`.
+The Docker API starts on `http://localhost:5000`. Its health endpoint is `http://localhost:5000/health`.
+
+Swagger UI is available only when the API runs with the `Development` environment.
 
 ---
 

@@ -4,7 +4,7 @@ public sealed class DesktopOptions
 {
     public const string SectionName = "Desktop";
 
-    public string ApiBaseAddress { get; init; } = "https://localhost:7211";
+    public string ApiBaseAddress { get; init; } = "http://localhost:5000";
 
     public string DeploymentModel { get; init; } = "SelfHosted";
 }

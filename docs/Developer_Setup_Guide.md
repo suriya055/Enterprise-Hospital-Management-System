@@ -3,7 +3,7 @@
 ## Required Tools
 
 - Windows 11 or supported Windows development workstation.
-- .NET 9 SDK.
+- .NET 8 SDK (8.0.422 or later patch release).
 - Visual Studio 2022 with .NET desktop development and ASP.NET workloads.
 - Docker Desktop.
 - PostgreSQL client tooling where desired.
@@ -20,9 +20,9 @@ PostgreSQL defaults:
 
 - Host: localhost
 - Port: 5432
-- Database: hospital_dev
-- User: hospital
-- Password: hospital
+- Database: enterprise_hospital_db
+- User: hospital_admin
+- Password: SecurePassword123!
 
 Redis defaults:
 

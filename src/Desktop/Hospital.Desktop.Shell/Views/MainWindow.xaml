@@ -33,28 +33,12 @@
                  Foreground="{DynamicResource Hospital.Brush.MutedText}">
         <Run Text="Ready" />
         <Run Text=" | " />
-        <Run Text="{Binding BusyMessage}" />
+        <Run Text="{Binding BusyMessage, Mode=OneWay}" />
       </TextBlock>
     </Border>
 
     <Grid Margin="24">
-      <TabControl>
-        <TabItem Header="Login">
-          <Frame Source="/Hospital.Desktop.Shell;component/Views/Authentication/LoginView.xaml" />
-        </TabItem>
-        <TabItem Header="Forgot Password">
-          <Frame Source="/Hospital.Desktop.Shell;component/Views/Authentication/ForgotPasswordView.xaml" />
-        </TabItem>
-        <TabItem Header="Reset Password">
-          <Frame Source="/Hospital.Desktop.Shell;component/Views/Authentication/ResetPasswordView.xaml" />
-        </TabItem>
-        <TabItem Header="Change Password">
-          <Frame Source="/Hospital.Desktop.Shell;component/Views/Authentication/ChangePasswordView.xaml" />
-        </TabItem>
-        <TabItem Header="Session Expired">
-          <Frame Source="/Hospital.Desktop.Shell;component/Views/Authentication/SessionExpiredView.xaml" />
-        </TabItem>
-      </TabControl>
+      <ContentControl x:Name="ContentHost" />
     </Grid>
   </DockPanel>
 </Window>

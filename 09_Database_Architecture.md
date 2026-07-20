@@ -7,7 +7,7 @@ This document is high-level only. It intentionally excludes SQL, table definitio
 
 ## Database Philosophy
 
-PostgreSQL 17 is the source of truth for operational, clinical, administrative, inventory, and financial data. The database must protect integrity, support auditability, and provide reliable recovery.
+PostgreSQL 16 is the source of truth for operational, clinical, administrative, inventory, and financial data. The database must protect integrity, support auditability, and provide reliable recovery.
 
 SQLite and Redis are supporting stores only. They must not become independent sources of truth for core hospital records.
 
@@ -90,4 +90,3 @@ Maintainability consideration: Migration discipline prevents drift between self-
 Technical justification: Restore capability matters more than backup creation alone.
 
 Maintainability consideration: Backup procedures must be simple enough for self-hosted support teams to execute reliably.
-

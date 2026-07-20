@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [0.17.0-release] - 2026-07-19
 
 ### Added
-- **Phase 17 — Operations Subsystem**: Production `docker-compose.yml`, Dockerfile, Health Check Probes (`/health/live`, `/health/ready`), Prometheus & Grafana dashboard integration (`monitoring/`), automated PowerShell DB backup & PITR scripts (`scripts/`), and Disaster Recovery Runbooks (`docs/`).
+- **Phase 17 — Operations Subsystem**: Production `docker-compose.yml`, Dockerfile, health check probe (`/health`), Prometheus & Grafana dashboard integration (`monitoring/`), automated PowerShell DB backup & PITR scripts (`scripts/`), and Disaster Recovery Runbooks (`docs/`).
 - **Phase 16 — Notifications & Integrations Subsystem**: Multi-channel messaging engine (Email, SMS, WhatsApp, Push, Webhook), retry policy with exponential backoff, Dead-Letter Queue (DLQ) desk, versioned notification templates, and HL7 v2/FHIR R4 clinical adapters.
 - **Phase 15 — Reporting & Analytics Subsystem**: CQRS read-optimized analytics projections (`ClinicalKpiSummary`, `OperationalKpiSummary`, `FinancialKpiSummary`, `SupplyChainKpiSummary`), multi-period analytics query engine, and WPF Executive Dashboard.
 - **Phase 14 — Inventory & Procurement Subsystem**: Catalog items, stock batches, batch expiry tracking, supplier purchase orders, and goods receipts (`GRN-*`).

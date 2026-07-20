@@ -25,9 +25,9 @@
 - Trade-offs: DDD requires more upfront modeling, but prevents shallow models that become hard to change.
 - Maintainability: Ubiquitous language improves communication between business and engineering teams.
 
-## ADR 004: Use WPF on .NET 9 for Desktop
+## ADR 004: Use WPF on .NET 8 for Desktop
 
-- Decision: Use WPF on .NET 9 for the Windows desktop client.
+- Decision: Use WPF on .NET 8 for the Windows desktop client.
 - Reason: The product is Windows desktop software and WPF provides mature desktop UI capability.
 - Alternatives: WinUI, MAUI, web application, Electron.
 - Trade-offs: WPF is Windows-specific, but aligns with the locked platform and desktop operational needs.
@@ -49,9 +49,9 @@
 - Trade-offs: API boundary adds network and contract management, but protects the database and supports future clients.
 - Maintainability: Backend contracts can serve desktop first and future mobile or integration clients later.
 
-## ADR 007: Use PostgreSQL 17 as Primary Database
+## ADR 007: Use PostgreSQL 16 as Primary Database
 
-- Decision: Use PostgreSQL 17 as the system-of-record database.
+- Decision: Use PostgreSQL 16 as the system-of-record database.
 - Reason: PostgreSQL is reliable, mature, and suitable for transactional healthcare workloads.
 - Alternatives: SQL Server, MySQL, SQLite-only storage.
 - Trade-offs: PostgreSQL requires operational expertise in self-hosted deployments, but provides strong data capabilities.
@@ -160,4 +160,3 @@
 - Alternatives: Implement full multi-tenancy now, ignore future multi-hospital needs.
 - Trade-offs: Future readiness adds modest design discipline, but avoids premature tenant complexity.
 - Maintainability: Hospital context and ownership boundaries should be considered early without overbuilding.
-

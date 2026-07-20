@@ -4,10 +4,6 @@
              Background="{DynamicResource Hospital.Brush.Background}"
              FontFamily="{DynamicResource Hospital.Font.Primary}">
 
-  <UserControl.Resources>
-    <BooleanToVisibilityConverter x:Key="BoolToVis" />
-  </UserControl.Resources>
-
   <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="*" />
@@ -47,7 +43,7 @@
 
         <!-- Error Banner -->
         <Border Style="{DynamicResource Hospital.ErrorBanner}"
-                Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}">
+                Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
           <StackPanel Orientation="Horizontal">
             <TextBlock Text="⚠ "
                        Foreground="{DynamicResource Hospital.Brush.Error}"

@@ -46,6 +46,6 @@ EXPOSE 5001
 
 # Health Check Command
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=3 \
-  CMD curl -f http://localhost:5000/health/live || exit 1
+  CMD curl -f http://localhost:5000/health || exit 1
 
 ENTRYPOINT ["dotnet", "Hospital.Api.dll"]

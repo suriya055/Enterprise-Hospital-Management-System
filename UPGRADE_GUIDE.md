@@ -10,9 +10,8 @@ docker-compose up -d --build
 ```
 
 ### 2. Operational Health Check Probes
-Ensure your load balancer or gateway monitors the new health check endpoints:
-- Liveness Probe: `GET https://localhost:5001/health/live`
-- Readiness Probe: `GET https://localhost:5001/health/ready`
+Ensure your load balancer or gateway monitors the health check endpoint:
+- Health probe: `GET http://localhost:5000/health`
 
 ### 3. Automated Backup & PITR Script Deployment
 Deploy the PowerShell disaster recovery automation scripts from the repository to your database host:

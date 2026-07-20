@@ -47,6 +47,8 @@ public static class DependencyInjection
 
         var databaseOptions = configuration.GetSection(DatabaseOptions.SectionName).Get<DatabaseOptions>()
             ?? new DatabaseOptions();
+        string connectionString = configuration.GetConnectionString("PostgreSQL")
+            ?? databaseOptions.ConnectionString;
         var redisOptions = configuration.GetSection(RedisOptions.SectionName).Get<RedisOptions>()
             ?? new RedisOptions();
         var hangfireOptions = configuration.GetSection(HangfireOptions.SectionName).Get<HangfireOptions>()
@@ -108,7 +110,7 @@ public static class DependencyInjection
         services.AddDbContext<HospitalDbContext>(options =>
         {
             options.UseNpgsql(
-                databaseOptions.ConnectionString,
+                connectionString,
                 npgsql => npgsql.MigrationsHistoryTable("__EFMigrationsHistory", "auth"));
         });
 
@@ -125,7 +127,7 @@ public static class DependencyInjection
                 config.UseSimpleAssemblyNameTypeSerializer()
                     .UseRecommendedSerializerSettings()
                     .UsePostgreSqlStorage(options =>
-                        options.UseNpgsqlConnection(databaseOptions.ConnectionString));
+                        options.UseNpgsqlConnection(connectionString));
             });
             services.AddHangfireServer();
         }

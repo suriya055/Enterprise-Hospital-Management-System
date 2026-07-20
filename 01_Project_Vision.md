@@ -11,9 +11,9 @@ The product must begin as a single-hospital desktop solution while preserving ar
 
 Deliver a maintainable, secure, auditable, and extensible healthcare platform using the locked technology stack:
 
-- WPF on .NET 9 for the Windows desktop application.
-- ASP.NET Core 9 Web API for backend services.
-- PostgreSQL 17 as the primary database.
+- WPF on .NET 8 for the Windows desktop application.
+- ASP.NET Core 8 Web API for backend services.
+- PostgreSQL 16 as the primary database.
 - SQLite for local desktop cache.
 - Redis for distributed cache.
 - Hangfire for background processing.
@@ -118,4 +118,3 @@ The following are outside Version 1 scope:
 - Redis is optional for small self-hosted installations but supported for production-scale deployments.
 - All sensitive operations require authentication, authorization, and auditability.
 - The development organization will maintain architecture governance through code reviews, ADRs, and automated quality gates.
-

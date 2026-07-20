@@ -3,10 +3,10 @@
 ## Production Operations & Monitoring
 
 ### Standard Service Ports
-- **ASP.NET Core API**: `https://localhost:5001` / `http://localhost:5000`
-- **Swagger Documentation**: `https://localhost:5001/swagger`
-- **Health Probes**: `https://localhost:5001/health/live` & `https://localhost:5001/health/ready`
-- **Hangfire Job Console**: `https://localhost:5001/hangfire`
+- **ASP.NET Core API**: `http://localhost:5000`
+- **Health Probe**: `http://localhost:5000/health`
+- **Swagger Documentation**: available only when the API runs with `ASPNETCORE_ENVIRONMENT=Development`.
+- **Hangfire Job Console**: `/hangfire` when enabled and mapped by the API host.
 - **Prometheus Metrics**: `http://localhost:9090`
 - **Grafana Dashboard**: `http://localhost:3000` (User: `admin`, Pass: `admin`)
 

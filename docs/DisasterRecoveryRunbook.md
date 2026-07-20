@@ -21,6 +21,6 @@
 3. Replay WAL archives up to point of failure.
 
 ### Step 3: Service Validation
-1. Query `/health/ready` endpoint.
+1. Query the `/health` endpoint.
 2. Verify all 14 database schemas (`auth`, `master`, `employee`, `patient`, `doctor`, `appointment`, `emr`, `laboratory`, `pharmacy`, `billing`, `inventory`, `reporting`, `notification`).
 3. Verify test pass rate across Desktop Shell.

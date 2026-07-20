@@ -20,7 +20,7 @@ In self-hosted mode, the hospital or implementation partner operates the backend
 
 - Windows desktop clients installed through MSIX.
 - ASP.NET Core backend API.
-- PostgreSQL 17 database.
+- PostgreSQL 16 database.
 - Optional Redis instance for distributed caching.
 - Hangfire processing hosted with backend or approved worker process.
 - Log storage and monitoring tools.
@@ -109,4 +109,3 @@ Maintainability consideration: Rollback strategy must be tested before it is nee
 - Every release should include deployment checklist, migration plan, smoke test plan, monitoring plan, and rollback plan.
 - Production deployments should be logged and approved.
 - Post-deployment validation must include authentication, patient search, appointment flow, billing lookup, background jobs, and logging.
-

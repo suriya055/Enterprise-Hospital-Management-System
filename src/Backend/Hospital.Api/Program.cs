@@ -97,6 +97,11 @@ try
     app.UseAuthorization();
 
     app.MapHealthChecks("/health");
+    app.MapGet("/metrics", () => Results.Text(
+        "# HELP hospital_api_up Whether the Hospital API process is available.\n" +
+        "# TYPE hospital_api_up gauge\n" +
+        "hospital_api_up 1\n",
+        "text/plain; version=0.0.4"));
     app.MapAuthenticationEndpoints();
     app.MapAuthorizationEndpoints();
     app.MapMasterDataEndpoints();

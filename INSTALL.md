@@ -38,4 +38,4 @@ dotnet build EnterpriseHospital.sln
 dotnet run --project src/Backend/Hospital.Api/Hospital.Api.csproj
 ```
 
-The API Host will automatically apply all database migrations and seed default data. Access Swagger UI at `https://localhost:5001/swagger`.
+The API host automatically applies database migrations and seeds default data. In the Docker configuration, check its health at `http://localhost:5000/health`. Swagger UI is enabled only in the `Development` environment.

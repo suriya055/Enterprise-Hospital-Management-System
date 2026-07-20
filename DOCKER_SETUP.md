@@ -23,14 +23,14 @@ That's it! All 5 container services will build, launch in proper dependency sequ
 
 | Service Name | Container Name | Internal Port | Published Host Port | Health Check Probe |
 | :--- | :--- | :--- | :--- | :--- |
-| **ASP.NET Core API** | `hospital-api` | `5000` / `5001` | `http://localhost:5000` | `http://localhost:5000/health/live` |
+| **ASP.NET Core API** | `hospital-api` | `5000` | `http://localhost:5000` | `http://localhost:5000/health` |
 | **PostgreSQL 16 DB** | `hospital-postgres` | `5432` | `localhost:5432` | `pg_isready -U hospital_admin` |
 | **Redis 7.2 Cache** | `hospital-redis` | `6379` | `localhost:6379` | `redis-cli ping` |
 | **Prometheus Metrics** | `hospital-prometheus` | `9090` | `http://localhost:9090` | `http://localhost:9090/-/healthy` |
 | **Grafana Dashboards** | `hospital-grafana` | `3000` | `http://localhost:3000` | `http://localhost:3000/api/health` |
 
 - **Default Grafana Login**: Username: `admin` | Password: `admin`
-- **Swagger API Documentation**: `http://localhost:5000/swagger`
+- **Swagger API Documentation**: available only when the API runs with `ASPNETCORE_ENVIRONMENT=Development`.
 
 ---
 

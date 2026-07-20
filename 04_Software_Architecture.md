@@ -11,7 +11,7 @@ This architecture is selected because Version 1 serves a single hospital and doe
 
 - WPF desktop client communicates with backend services through REST APIs.
 - ASP.NET Core Web API hosts application workflows and module orchestration.
-- PostgreSQL 17 stores system-of-record data.
+- PostgreSQL 16 stores system-of-record data.
 - SQLite stores constrained local cache data for the desktop client.
 - Redis provides distributed caching where deployment scale requires it.
 - Hangfire executes background jobs such as notifications, exports, scheduled maintenance, and report preparation.
@@ -149,4 +149,3 @@ Technical justification: Caching improves responsiveness but can endanger correc
 - Deployment must support versioning, rollback, health checks, and migration governance.
 
 Maintainability consideration: The same application architecture should support self-hosted and cloud-hosted models with configuration differences rather than code forks.
-

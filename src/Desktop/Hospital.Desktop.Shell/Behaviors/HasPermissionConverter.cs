@@ -25,6 +25,6 @@ public sealed class HasPermissionConverter : IValueConverter
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        throw new NotImplementedException();
+        throw new NotSupportedException("HasPermissionConverter only supports one-way bindings.");
     }
 }

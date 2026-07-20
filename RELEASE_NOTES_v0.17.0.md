@@ -11,7 +11,7 @@
 1. **Complete 17-Subsystem Platform Architecture**:
    - Authentication, RBAC, Master Data, Employee, Patient, Doctor, Appointment, EMR, Laboratory, Pharmacy, Billing, Inventory, Reporting, Notifications, and Platform Operations.
 2. **Operations & Resiliency Infrastructure**:
-   - Production Docker Compose stack (`docker-compose.yml`), ASP.NET Core API Dockerfile, JSON Health Diagnostics (`/health/live`, `/health/ready`), Prometheus scraper (`prometheus.yml`), and Grafana dashboard (`hospital_overview.json`).
+   - Production Docker Compose stack (`docker-compose.yml`), ASP.NET Core API Dockerfile, JSON health endpoint (`/health`), Prometheus scraper (`prometheus.yml`), and Grafana dashboard (`hospital_overview.json`).
 3. **Database Backup & Disaster Recovery**:
    - Automated PowerShell backup/restore scripts (`backup_database.ps1`, `restore_database.ps1`) supporting PostgreSQL dumps and WAL archiving with `RTO < 15m` and `RPO < 5m` runbooks.
 4. **Healthcare Interoperability**:
