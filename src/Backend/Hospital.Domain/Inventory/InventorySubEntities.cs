@@ -228,6 +228,10 @@ public sealed class InventoryTimelineEvent
 
     public Guid AggregateId { get; private set; }
 
+    public Guid? InventoryItemId { get; private set; }
+
+    public Guid? PurchaseOrderId { get; private set; }
+
     public string EventCode { get; private set; }
 
     public string Description { get; private set; }

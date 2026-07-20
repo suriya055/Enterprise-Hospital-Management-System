@@ -1103,7 +1103,7 @@ public sealed class HospitalDbContext(DbContextOptions<HospitalDbContext> option
 
             entity.HasMany(x => x.Batches).WithOne().HasForeignKey(x => x.InventoryItemId);
             entity.HasMany(x => x.Movements).WithOne().HasForeignKey(x => x.InventoryItemId);
-            entity.HasMany(x => x.TimelineEvents).WithOne().HasForeignKey(x => x.AggregateId);
+            entity.HasMany(x => x.TimelineEvents).WithOne().HasForeignKey(x => x.InventoryItemId);
         });
 
         modelBuilder.Entity<StockBatch>(entity =>
@@ -1129,7 +1129,7 @@ public sealed class HospitalDbContext(DbContextOptions<HospitalDbContext> option
 
             entity.HasMany(x => x.LineItems).WithOne().HasForeignKey(x => x.PurchaseOrderId);
             entity.HasMany(x => x.GoodsReceipts).WithOne().HasForeignKey(x => x.PurchaseOrderId);
-            entity.HasMany(x => x.TimelineEvents).WithOne().HasForeignKey(x => x.AggregateId);
+            entity.HasMany(x => x.TimelineEvents).WithOne().HasForeignKey(x => x.PurchaseOrderId);
         });
 
         modelBuilder.Entity<PurchaseOrderLineItem>(entity =>
@@ -1163,7 +1163,8 @@ public sealed class HospitalDbContext(DbContextOptions<HospitalDbContext> option
             entity.ToTable("inventory_timeline_events", "inventory");
             entity.HasKey(x => x.Id);
             entity.Property(x => x.EventCode).HasMaxLength(64).IsRequired();
-            entity.HasIndex(x => new { x.AggregateId, x.OccurredAt });
+            entity.HasIndex(x => new { x.InventoryItemId, x.OccurredAt });
+            entity.HasIndex(x => new { x.PurchaseOrderId, x.OccurredAt });
         });
 
         modelBuilder.Entity<AuditInventoryChange>(entity =>

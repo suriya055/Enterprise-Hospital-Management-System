@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -2951,6 +2951,8 @@ namespace Hospital.Infrastructure.Migrations
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     AggregateId = table.Column<Guid>(type: "uuid", nullable: false),
+                    InventoryItemId = table.Column<Guid>(type: "uuid", nullable: true),
+                    PurchaseOrderId = table.Column<Guid>(type: "uuid", nullable: true),
                     EventCode = table.Column<string>(type: "character varying(64)", maxLength: 64, nullable: false),
                     Description = table.Column<string>(type: "text", nullable: false),
                     PerformedBy = table.Column<string>(type: "text", nullable: false),
@@ -2960,15 +2962,15 @@ namespace Hospital.Infrastructure.Migrations
                 {
                     table.PrimaryKey("PK_inventory_timeline_events", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_inventory_timeline_events_inventory_items_AggregateId",
-                        column: x => x.AggregateId,
+                        name: "FK_inventory_timeline_events_inventory_items_InventoryItemId",
+                        column: x => x.InventoryItemId,
                         principalSchema: "inventory",
                         principalTable: "inventory_items",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_inventory_timeline_events_purchase_orders_AggregateId",
-                        column: x => x.AggregateId,
+                        name: "FK_inventory_timeline_events_purchase_orders_PurchaseOrderId",
+                        column: x => x.PurchaseOrderId,
                         principalSchema: "inventory",
                         principalTable: "purchase_orders",
                         principalColumn: "Id",
@@ -3883,10 +3885,16 @@ namespace Hospital.Infrastructure.Migrations
                 columns: new[] { "OccurredAt", "ProcessedAt" });
 
             migrationBuilder.CreateIndex(
-                name: "IX_inventory_timeline_events_AggregateId_OccurredAt",
+                name: "IX_inventory_timeline_events_InventoryItemId_OccurredAt",
                 schema: "inventory",
                 table: "inventory_timeline_events",
-                columns: new[] { "AggregateId", "OccurredAt" });
+                columns: new[] { "InventoryItemId", "OccurredAt" });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_inventory_timeline_events_PurchaseOrderId_OccurredAt",
+                schema: "inventory",
+                table: "inventory_timeline_events",
+                columns: new[] { "PurchaseOrderId", "OccurredAt" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_invoice_line_items_BillingInvoiceId_Category",
