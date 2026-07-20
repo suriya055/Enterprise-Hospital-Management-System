@@ -1,56 +1,130 @@
-version: '3.8'
+name: enterprise-hospital
 
 services:
+  hospital-postgres:
+    image: postgres:16-alpine
+    container_name: hospital-postgres
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-enterprise_hospital_db}
+      POSTGRES_USER: ${POSTGRES_USER:-hospital_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-SecurePassword123!}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - hospital-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hospital_admin} -d ${POSTGRES_DB:-enterprise_hospital_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  hospital-redis:
+    image: redis:7.2-alpine
+    container_name: hospital-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - hospital-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
   hospital-api:
     image: enterprise-hospital-api:0.17.0
     build:
       context: .
       dockerfile: Dockerfile
     container_name: hospital-api
+    restart: unless-stopped
     ports:
-      - "5000:5000"
-      - "5001:5001"
+      - "${API_PORT_HTTP:-5000}:5000"
+      - "${API_PORT_HTTPS:-5001}:5001"
     environment:
-      - ASPNETCORE_ENVIRONMENT=Production
-      - ConnectionStrings__PostgreSQL=Host=hospital-postgres;Port=5432;Database=enterprise_hospital_db;Username=hospital_admin;Password=SecurePassword123!
-      - Redis__Configuration=hospital-redis:6379
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Production}
+      - ASPNETCORE_URLS=${ASPNETCORE_URLS:-http://+:5000}
+      - ConnectionStrings__PostgreSQL=${ConnectionStrings__PostgreSQL:-Host=hospital-postgres;Port=5432;Database=enterprise_hospital_db;Username=hospital_admin;Password=SecurePassword123!}
+      - Redis__Enabled=${Redis__Enabled:-true}
+      - Redis__Configuration=${Redis__Configuration:-hospital-redis:6379}
+      - Hangfire__Enabled=${Hangfire__Enabled:-true}
+      - Hangfire__DashboardPath=${Hangfire__DashboardPath:-/hangfire}
+      - Authentication__Jwt__Issuer=${Authentication__Jwt__Issuer:-EnterpriseHospitalAPI}
+      - Authentication__Jwt__Audience=${Authentication__Jwt__Audience:-EnterpriseHospitalClients}
+      - Authentication__Jwt__SigningKey=${Authentication__Jwt__SigningKey:-EnterpriseHospitalSecretSigningKey2026!}
     depends_on:
-      - hospital-postgres
-      - hospital-redis
-
-  hospital-postgres:
-    image: postgres:16-alpine
-    container_name: hospital-postgres
-    ports:
-      - "5432:5432"
-    environment:
-      POSTGRES_DB: enterprise_hospital_db
-      POSTGRES_USER: hospital_admin
-      POSTGRES_PASSWORD: SecurePassword123!
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-
-  hospital-redis:
-    image: redis:7.2-alpine
-    container_name: hospital-redis
-    ports:
-      - "6379:6379"
+      hospital-postgres:
+        condition: service_healthy
+      hospital-redis:
+        condition: service_healthy
+    networks:
+      - hospital-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   hospital-prometheus:
     image: prom/prometheus:v2.50.0
     container_name: hospital-prometheus
+    restart: unless-stopped
     ports:
-      - "9090:9090"
+      - "${PROMETHEUS_PORT:-9090}:9090"
     volumes:
-      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - hospital-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9090/-/healthy"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   hospital-grafana:
     image: grafana/grafana:10.3.0
     container_name: hospital-grafana
+    restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "${GRAFANA_PORT:-3000}:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GF_SECURITY_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD:-admin}
+    volumes:
+      - grafana-data:/var/lib/grafana
     depends_on:
-      - hospital-prometheus
+      hospital-prometheus:
+        condition: service_healthy
+    networks:
+      - hospital-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  hospital-network:
+    driver: bridge
 
 volumes:
-  pgdata:
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local
+  prometheus-data:
+    driver: local
+  grafana-data:
+    driver: local

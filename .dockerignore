@@ -1,0 +1,31 @@
+# .dockerignore for Enterprise Hospital Management System
+
+# Build & Output Directories
+**/bin/
+**/obj/
+**/publish/
+**/logs/
+**/artifacts/
+**/TestResults/
+
+# Developer Tools & Local Caches
+.tools/
+.codex/
+.vs/
+.idea/
+.vscode/
+
+# Git & Repository Metadata
+.git/
+.github/
+.gitignore
+.gitattributes
+
+# Documentation & Markdown Files
+*.md
+docs/
+
+# Environment Local Secrets
+.env.local
+*.pem
+*.pfx
