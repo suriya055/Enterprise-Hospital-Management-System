@@ -4,6 +4,7 @@ using Hospital.Application.MasterData.Services;
 using Hospital.Domain.MasterData.Organization;
 using Hospital.SharedKernel.Errors;
 using Hospital.SharedKernel.Results;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Hospital.Api.MasterData;
 
@@ -15,7 +16,7 @@ public static class MasterDataEndpoints
             .WithTags("Master Data");
 
         // --- Hospital Profile ---
-        group.MapGet("/hospital-profile", async (IOrganizationMasterService service, CancellationToken ct) =>
+        group.MapGet("/hospital-profile", async ([FromServices] IOrganizationMasterService service, CancellationToken ct) =>
         {
             Result<HospitalProfile> result = await service.GetHospitalProfileAsync(ct);
             return ToResult(result);
@@ -24,7 +25,7 @@ public static class MasterDataEndpoints
         .RequireAuthorization(Permissions.Organization.Read);
 
         // --- Departments ---
-        group.MapGet("/departments", async (int? pageNumber, int? pageSize, string? searchTerm, bool? isActive, IOrganizationMasterService service, CancellationToken ct) =>
+        group.MapGet("/departments", async (int? pageNumber, int? pageSize, string? searchTerm, bool? isActive, [FromServices] IOrganizationMasterService service, CancellationToken ct) =>
         {
             var request = new MasterDataQueryRequest(pageNumber ?? 1, pageSize ?? 20, searchTerm, isActive);
             Result<PagedResult<Department>> result = await service.GetDepartmentsAsync(request, ct);
@@ -33,7 +34,7 @@ public static class MasterDataEndpoints
         .WithName("GetDepartments")
         .RequireAuthorization(Permissions.Organization.DepartmentRead);
 
-        group.MapPost("/departments", async (CreateDepartmentApiRequest request, IOrganizationMasterService service, CancellationToken ct) =>
+        group.MapPost("/departments", async (CreateDepartmentApiRequest request, [FromServices] IOrganizationMasterService service, CancellationToken ct) =>
         {
             Result<Department> result = await service.CreateDepartmentAsync(request.Code, request.Name, request.Description, request.ParentDepartmentId, request.DisplayOrder, ct);
             return result.IsSuccess ? Results.Created($"/api/v1/masterdata/departments/{result.Value.Id}", result.Value) : ToProblem(result.Error);
@@ -42,7 +43,7 @@ public static class MasterDataEndpoints
         .RequireAuthorization(Permissions.Organization.DepartmentCreate);
 
         // --- Rooms ---
-        group.MapGet("/rooms", async (int? pageNumber, int? pageSize, string? searchTerm, bool? isActive, IOrganizationMasterService service, CancellationToken ct) =>
+        group.MapGet("/rooms", async (int? pageNumber, int? pageSize, string? searchTerm, bool? isActive, [FromServices] IOrganizationMasterService service, CancellationToken ct) =>
         {
             var request = new MasterDataQueryRequest(pageNumber ?? 1, pageSize ?? 20, searchTerm, isActive);
             Result<PagedResult<Room>> result = await service.GetRoomsAsync(request, ct);
@@ -52,7 +53,7 @@ public static class MasterDataEndpoints
         .RequireAuthorization(Permissions.Organization.RoomRead);
 
         // --- Beds ---
-        group.MapGet("/beds", async (int? pageNumber, int? pageSize, string? searchTerm, bool? isActive, IOrganizationMasterService service, CancellationToken ct) =>
+        group.MapGet("/beds", async (int? pageNumber, int? pageSize, string? searchTerm, bool? isActive, [FromServices] IOrganizationMasterService service, CancellationToken ct) =>
         {
             var request = new MasterDataQueryRequest(pageNumber ?? 1, pageSize ?? 20, searchTerm, isActive);
             Result<PagedResult<Bed>> result = await service.GetBedsAsync(request, ct);

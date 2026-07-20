@@ -20,7 +20,7 @@ public static class AuthenticationEndpoints
         group.MapPost("/login", async (
             [FromBody] LoginApiRequest request,
             HttpContext context,
-            IAuthenticationService service,
+            [FromServices] IAuthenticationService service,
             CancellationToken cancellationToken) =>
         {
             var command = new LoginRequest(
@@ -44,7 +44,7 @@ public static class AuthenticationEndpoints
         group.MapPost("/refresh", async (
             [FromBody] RefreshApiRequest request,
             HttpContext context,
-            IAuthenticationService service,
+            [FromServices] IAuthenticationService service,
             CancellationToken cancellationToken) =>
         {
             var command = new RefreshTokenRequest(
@@ -63,7 +63,7 @@ public static class AuthenticationEndpoints
 
         group.MapPost("/logout", async (
             [FromBody] LogoutApiRequest request,
-            IAuthenticationService service,
+            [FromServices] IAuthenticationService service,
             CancellationToken cancellationToken) =>
         {
             Result result = await service.LogoutAsync(
@@ -78,7 +78,7 @@ public static class AuthenticationEndpoints
 
         group.MapPost("/forgot-password", async (
             [FromBody] ForgotPasswordRequest request,
-            IAuthenticationService service,
+            [FromServices] IAuthenticationService service,
             CancellationToken cancellationToken) =>
         {
             var result = await service.ForgotPasswordAsync(request, cancellationToken);
@@ -91,7 +91,7 @@ public static class AuthenticationEndpoints
 
         group.MapPost("/reset-password", async (
             [FromBody] ResetPasswordRequest request,
-            IAuthenticationService service,
+            [FromServices] IAuthenticationService service,
             CancellationToken cancellationToken) =>
         {
             Result result = await service.ResetPasswordAsync(request, cancellationToken);
@@ -106,7 +106,7 @@ public static class AuthenticationEndpoints
         group.MapPost("/change-password", async (
             [FromBody] ChangePasswordApiRequest request,
             ClaimsPrincipal principal,
-            IAuthenticationService service,
+            [FromServices] IAuthenticationService service,
             CancellationToken cancellationToken) =>
         {
             Guid userAccountId = GetUserAccountId(principal);
@@ -124,7 +124,7 @@ public static class AuthenticationEndpoints
 
         group.MapGet("/sessions", async (
             ClaimsPrincipal principal,
-            IAuthenticationService service,
+            [FromServices] IAuthenticationService service,
             CancellationToken cancellationToken) =>
         {
             Result<IReadOnlyList<ActiveSessionDto>> result =
@@ -140,7 +140,7 @@ public static class AuthenticationEndpoints
         group.MapPost("/sessions/{sessionId:guid}/revoke", async (
             Guid sessionId,
             ClaimsPrincipal principal,
-            IAuthenticationService service,
+            [FromServices] IAuthenticationService service,
             CancellationToken cancellationToken) =>
         {
             Result result = await service.RevokeSessionAsync(
@@ -157,7 +157,7 @@ public static class AuthenticationEndpoints
 
         group.MapPost("/logout-all", async (
             ClaimsPrincipal principal,
-            IAuthenticationService service,
+            [FromServices] IAuthenticationService service,
             CancellationToken cancellationToken) =>
         {
             Result result = await service.LogoutAllDevicesAsync(GetUserAccountId(principal), cancellationToken);

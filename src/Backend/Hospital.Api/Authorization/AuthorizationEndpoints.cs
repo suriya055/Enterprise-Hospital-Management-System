@@ -17,7 +17,7 @@ public static class AuthorizationEndpoints
 
         // --- Role Management ---
         group.MapGet("/roles", async (
-            RoleService roleService,
+            [FromServices] RoleService roleService,
             CancellationToken cancellationToken) =>
         {
             Result<List<RoleDto>> result = await roleService.GetRolesAsync(cancellationToken);
@@ -30,7 +30,7 @@ public static class AuthorizationEndpoints
 
         group.MapPost("/roles", async (
             [FromBody] CreateRoleRequest request,
-            RoleService roleService,
+            [FromServices] RoleService roleService,
             CancellationToken cancellationToken) =>
         {
             Result<RoleDto> result = await roleService.CreateRoleAsync(request, cancellationToken);
@@ -47,7 +47,7 @@ public static class AuthorizationEndpoints
             Guid id,
             [FromBody] List<string> permissionCodes,
             ClaimsPrincipal principal,
-            RoleService roleService,
+            [FromServices] RoleService roleService,
             CancellationToken cancellationToken) =>
         {
             string userId = GetUserId(principal);
@@ -68,7 +68,7 @@ public static class AuthorizationEndpoints
             Guid userId,
             [FromBody] List<string> roleCodes,
             ClaimsPrincipal principal,
-            RoleService roleService,
+            [FromServices] RoleService roleService,
             CancellationToken cancellationToken) =>
         {
             string currentUserId = GetUserId(principal);
@@ -87,7 +87,7 @@ public static class AuthorizationEndpoints
         // --- User Effective Permissions & Version ---
         group.MapGet("/users/me/permissions", async (
             ClaimsPrincipal principal,
-            AuthorizationService authService,
+            [FromServices] AuthorizationService authService,
             CancellationToken cancellationToken) =>
         {
             Guid userId = Guid.Parse(GetUserId(principal));
@@ -101,7 +101,7 @@ public static class AuthorizationEndpoints
 
         group.MapGet("/users/{userId:guid}/permissions", async (
             Guid userId,
-            AuthorizationService authService,
+            [FromServices] AuthorizationService authService,
             CancellationToken cancellationToken) =>
         {
             Result<UserPermissionSetDto> result = await authService.GetUserPermissionSetAsync(userId, cancellationToken);
@@ -114,7 +114,7 @@ public static class AuthorizationEndpoints
 
         // --- Catalogue & Matrix Queries ---
         group.MapGet("/permissions", async (
-            PermissionService permissionService,
+            [FromServices] PermissionService permissionService,
             CancellationToken cancellationToken) =>
         {
             Result<List<PermissionDto>> result = await permissionService.GetAllPermissionsAsync(cancellationToken);
@@ -126,7 +126,7 @@ public static class AuthorizationEndpoints
         .RequireAuthorization(Permissions.Roles.Read);
 
         group.MapGet("/permissions/categories", async (
-            PermissionService permissionService,
+            [FromServices] PermissionService permissionService,
             CancellationToken cancellationToken) =>
         {
             Result<List<PermissionCategoryDto>> result = await permissionService.GetPermissionCatalogTreeAsync(cancellationToken);
@@ -138,7 +138,7 @@ public static class AuthorizationEndpoints
         .RequireAuthorization(Permissions.Roles.Read);
 
         group.MapGet("/permissions/matrix", async (
-            PermissionService permissionService,
+            [FromServices] PermissionService permissionService,
             CancellationToken cancellationToken) =>
         {
             Result<PermissionMatrixDto> result = await permissionService.GetPermissionMatrixAsync(cancellationToken);
@@ -152,7 +152,7 @@ public static class AuthorizationEndpoints
         // --- Role Hierarchy ---
         group.MapPost("/hierarchy", async (
             [FromBody] RoleHierarchyRequest request,
-            RoleService roleService,
+            [FromServices] RoleService roleService,
             CancellationToken cancellationToken) =>
         {
             Result result = await roleService.AddRoleHierarchyAsync(request, cancellationToken);
