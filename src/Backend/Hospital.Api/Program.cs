@@ -23,6 +23,7 @@ using Hospital.Infrastructure.Configuration;
 using Hospital.Jobs;
 using Hospital.Observability.Logging;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
 
@@ -107,7 +108,27 @@ try
         VersionInfo = "/health/version"
     })).AllowAnonymous();
 
-    app.MapHealthChecks("/health");
+    app.MapHealthChecks("/health", new HealthCheckOptions
+    {
+        ResponseWriter = async (context, report) =>
+        {
+            context.Response.ContentType = "application/json";
+            var response = new
+            {
+                status = report.Status.ToString(),
+                results = report.Entries.ToDictionary(
+                    e => e.Key,
+                    e => new
+                    {
+                        status = e.Value.Status.ToString(),
+                        description = e.Value.Description,
+                        exception = e.Value.Exception?.Message,
+                        duration = e.Value.Duration.ToString()
+                    })
+            };
+            await context.Response.WriteAsJsonAsync(response);
+        }
+    });
     app.MapGet("/metrics", () => Results.Text(
         "# HELP hospital_api_up Whether the Hospital API process is available.\n" +
         "# TYPE hospital_api_up gauge\n" +

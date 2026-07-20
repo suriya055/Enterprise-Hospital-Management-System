@@ -155,11 +155,11 @@ public static class DependencyInjection
         }
 
         IHealthChecksBuilder healthChecks = services.AddHealthChecks()
-            .AddDbContextCheck<HospitalDbContext>("postgresql", HealthStatus.Unhealthy);
+            .AddDbContextCheck<HospitalDbContext>("postgresql", failureStatus: HealthStatus.Degraded);
 
         if (redisOptions.Enabled)
         {
-            healthChecks.AddRedis(redisOptions.Configuration, "redis", HealthStatus.Unhealthy);
+            healthChecks.AddRedis(redisOptions.Configuration, "redis", failureStatus: HealthStatus.Degraded);
         }
 
         return services;
