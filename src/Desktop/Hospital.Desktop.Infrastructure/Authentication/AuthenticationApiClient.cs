@@ -12,7 +12,7 @@ public sealed class AuthenticationApiClient(HttpClient httpClient, IOptions<Desk
     {
         ConfigureBaseAddress();
         HttpResponseMessage response = await httpClient.PostAsJsonAsync("/api/v1/auth/login", new { identifier, password, deviceName, rememberMe }, cancellationToken);
-        response.EnsureSuccessStatusCode();
+        await EnsureSuccessOrThrowAsync(response, cancellationToken);
         return (await response.Content.ReadFromJsonAsync<AuthClientResult>(cancellationToken))!;
     }
 
@@ -20,7 +20,7 @@ public sealed class AuthenticationApiClient(HttpClient httpClient, IOptions<Desk
     {
         ConfigureBaseAddress();
         HttpResponseMessage response = await httpClient.PostAsJsonAsync("/api/v1/auth/refresh", new { refreshToken, deviceName }, cancellationToken);
-        response.EnsureSuccessStatusCode();
+        await EnsureSuccessOrThrowAsync(response, cancellationToken);
         return (await response.Content.ReadFromJsonAsync<AuthClientResult>(cancellationToken))!;
     }
 
@@ -28,21 +28,21 @@ public sealed class AuthenticationApiClient(HttpClient httpClient, IOptions<Desk
     {
         ConfigureBaseAddress();
         HttpResponseMessage response = await httpClient.PostAsJsonAsync("/api/v1/auth/logout", new { sessionId, refreshToken }, cancellationToken);
-        response.EnsureSuccessStatusCode();
+        await EnsureSuccessOrThrowAsync(response, cancellationToken);
     }
 
     public async Task ForgotPasswordAsync(string emailOrUsername, CancellationToken cancellationToken)
     {
         ConfigureBaseAddress();
         HttpResponseMessage response = await httpClient.PostAsJsonAsync("/api/v1/auth/forgot-password", new { emailOrUsername }, cancellationToken);
-        response.EnsureSuccessStatusCode();
+        await EnsureSuccessOrThrowAsync(response, cancellationToken);
     }
 
     public async Task ResetPasswordAsync(string token, string newPassword, CancellationToken cancellationToken)
     {
         ConfigureBaseAddress();
         HttpResponseMessage response = await httpClient.PostAsJsonAsync("/api/v1/auth/reset-password", new { token, newPassword }, cancellationToken);
-        response.EnsureSuccessStatusCode();
+        await EnsureSuccessOrThrowAsync(response, cancellationToken);
     }
 
     public async Task ChangePasswordAsync(string accessToken, string currentPassword, string newPassword, CancellationToken cancellationToken)
@@ -52,11 +52,45 @@ public sealed class AuthenticationApiClient(HttpClient httpClient, IOptions<Desk
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
         request.Content = JsonContent.Create(new { currentPassword, newPassword });
         HttpResponseMessage response = await httpClient.SendAsync(request, cancellationToken);
-        response.EnsureSuccessStatusCode();
+        await EnsureSuccessOrThrowAsync(response, cancellationToken);
     }
 
     private void ConfigureBaseAddress()
     {
         httpClient.BaseAddress ??= new Uri(options.Value.ApiBaseAddress);
     }
+
+    private static async Task EnsureSuccessOrThrowAsync(HttpResponseMessage response, CancellationToken cancellationToken)
+    {
+        if (response.IsSuccessStatusCode)
+        {
+            return;
+        }
+
+        if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+        {
+            throw new InvalidOperationException("Invalid username or password.");
+        }
+
+        try
+        {
+            var problem = await response.Content.ReadFromJsonAsync<ProblemDetailsDto>(cancellationToken);
+            if (!string.IsNullOrWhiteSpace(problem?.Detail))
+            {
+                throw new InvalidOperationException(problem.Detail);
+            }
+
+            if (!string.IsNullOrWhiteSpace(problem?.Title))
+            {
+                throw new InvalidOperationException(problem.Title);
+            }
+        }
+        catch (System.Text.Json.JsonException)
+        {
+        }
+
+        response.EnsureSuccessStatusCode();
+    }
+
+    private sealed record ProblemDetailsDto(string? Title, string? Detail, int? Status);
 }

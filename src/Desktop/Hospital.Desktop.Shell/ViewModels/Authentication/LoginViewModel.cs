@@ -112,11 +112,18 @@ public sealed class LoginViewModel : ViewModelBase
         catch (Exception ex)
         {
             string message = ex.Message.Contains("401", StringComparison.Ordinal) ||
-                             ex.Message.Contains("Unauthorized", StringComparison.OrdinalIgnoreCase)
+                             ex.Message.Contains("Unauthorized", StringComparison.OrdinalIgnoreCase) ||
+                             ex.Message.Contains("Invalid username", StringComparison.OrdinalIgnoreCase) ||
+                             ex.Message.Contains("Invalid credentials", StringComparison.OrdinalIgnoreCase)
                 ? "Invalid username or password."
-                : ex.Message.Contains("connect", StringComparison.OrdinalIgnoreCase)
-                    ? "Unable to reach the server. Please check your network connection."
-                    : "An unexpected error occurred. Please try again.";
+                : ex.Message.Contains("connect", StringComparison.OrdinalIgnoreCase) ||
+                  ex.Message.Contains("refused", StringComparison.OrdinalIgnoreCase) ||
+                  ex.Message.Contains("HttpRequestException", StringComparison.OrdinalIgnoreCase) ||
+                  ex.Message.Contains("No connection", StringComparison.OrdinalIgnoreCase)
+                    ? "Unable to reach the server. Please check your network connection and ensure backend API is running."
+                    : !string.IsNullOrWhiteSpace(ex.Message) && !ex.Message.StartsWith("Response status code", StringComparison.OrdinalIgnoreCase)
+                        ? ex.Message
+                        : "An unexpected error occurred. Please try again.";
 
             SetError(message);
         }
