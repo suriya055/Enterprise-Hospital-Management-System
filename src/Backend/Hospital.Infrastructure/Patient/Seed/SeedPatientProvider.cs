@@ -1,4 +1,5 @@
 using Hospital.Domain.Patient;
+using Hospital.Domain.Patient.Common;
 
 namespace Hospital.Infrastructure.Patient.Seed;
 
@@ -16,7 +17,8 @@ public static class SeedPatientProvider
             phone: "+1-555-8801",
             email: "charles.xavier@patient.org");
 
-        p1.TransitionStatus(Domain.Patient.Common.PatientStatus.Active, "Initial registration active", "SYSTEM");
+        p1.TransitionStatus(PatientStatus.Registered, "Completed initial intake registration", "SYSTEM");
+        p1.TransitionStatus(PatientStatus.Active, "Initial registration active", "SYSTEM");
         p1.AddIdentifier("NATIONAL_ID", "SSN-998-00-1122", "SSN Authority", isPrimary: false);
         p1.AddConsent("GENERAL_TREATMENT", isGranted: true, grantedBy: "PATIENT", notes: "Signed general consent form");
 
@@ -30,7 +32,8 @@ public static class SeedPatientProvider
             phone: "+1-555-8802",
             email: "jean.grey@patient.org");
 
-        p2.TransitionStatus(Domain.Patient.Common.PatientStatus.Active, "Initial registration active", "SYSTEM");
+        p2.TransitionStatus(PatientStatus.Registered, "Completed initial intake registration", "SYSTEM");
+        p2.TransitionStatus(PatientStatus.Active, "Initial registration active", "SYSTEM");
         p2.AddConsent("DATA_SHARING", isGranted: true, grantedBy: "PATIENT", notes: "Consented to health telemetry research");
 
         return [p1, p2];
