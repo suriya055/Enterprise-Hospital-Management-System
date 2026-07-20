@@ -96,6 +96,17 @@ try
     app.UseAuthentication();
     app.UseAuthorization();
 
+    app.MapGet("/", () => Results.Ok(new
+    {
+        Name = "Enterprise Hospital Management System API",
+        Version = "0.17.0",
+        Status = "Online & Operational",
+        Documentation = "/swagger",
+        Hangfire = "/hangfire",
+        Health = "/health",
+        VersionInfo = "/health/version"
+    })).AllowAnonymous();
+
     app.MapHealthChecks("/health");
     app.MapGet("/metrics", () => Results.Text(
         "# HELP hospital_api_up Whether the Hospital API process is available.\n" +
