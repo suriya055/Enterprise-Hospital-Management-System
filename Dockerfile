@@ -4,9 +4,10 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
-# Copy Solution & Directory Build Props for Central Package Management
+# Copy Solution, Directory Build Props & .editorconfig for Central Package Management & StyleCop
 COPY ["Directory.Build.props", "./"]
 COPY ["Directory.Packages.props", "./"]
+COPY [".editorconfig", "./"]
 
 # Copy Project Files (.csproj)
 COPY ["src/Backend/Hospital.Api/Hospital.Api.csproj", "src/Backend/Hospital.Api/"]

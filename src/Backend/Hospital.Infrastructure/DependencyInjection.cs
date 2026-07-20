@@ -47,8 +47,12 @@ public static class DependencyInjection
 
         var databaseOptions = configuration.GetSection(DatabaseOptions.SectionName).Get<DatabaseOptions>()
             ?? new DatabaseOptions();
-        string connectionString = configuration.GetConnectionString("PostgreSQL")
-            ?? databaseOptions.ConnectionString;
+        string? connectionString = configuration.GetConnectionString("PostgreSQL");
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            connectionString = databaseOptions.ConnectionString;
+        }
+
         var redisOptions = configuration.GetSection(RedisOptions.SectionName).Get<RedisOptions>()
             ?? new RedisOptions();
         var hangfireOptions = configuration.GetSection(HangfireOptions.SectionName).Get<HangfireOptions>()

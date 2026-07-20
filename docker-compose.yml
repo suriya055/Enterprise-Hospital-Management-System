@@ -52,7 +52,8 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Production}
       - ASPNETCORE_URLS=${ASPNETCORE_URLS:-http://+:5000}
-      - ConnectionStrings__PostgreSQL=${ConnectionStrings__PostgreSQL:-Host=hospital-postgres;Port=5432;Database=enterprise_hospital_db;Username=hospital_admin;Password=SecurePassword123!}
+      - ConnectionStrings__PostgreSQL=Host=hospital-postgres;Port=5432;Database=enterprise_hospital_db;Username=hospital_admin;Password=SecurePassword123!
+      - Database__ConnectionString=Host=hospital-postgres;Port=5432;Database=enterprise_hospital_db;Username=hospital_admin;Password=SecurePassword123!
       - Redis__Enabled=${Redis__Enabled:-true}
       - Redis__Configuration=${Redis__Configuration:-hospital-redis:6379}
       - Hangfire__Enabled=${Hangfire__Enabled:-true}
