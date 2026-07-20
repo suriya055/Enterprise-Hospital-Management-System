@@ -219,6 +219,16 @@ public static class DependencyInjection
             CREATE SCHEMA IF NOT EXISTS inventory;
             CREATE SCHEMA IF NOT EXISTS reporting;
             CREATE SCHEMA IF NOT EXISTS notification;
+
+            DO $$
+            BEGIN
+                IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'inventory' AND table_name = 'inventory_timeline_events') THEN
+                    ALTER TABLE inventory.inventory_timeline_events DROP CONSTRAINT IF EXISTS ""FK_inventory_timeline_events_inventory_items_AggregateId"";
+                    ALTER TABLE inventory.inventory_timeline_events DROP CONSTRAINT IF EXISTS ""FK_inventory_timeline_events_purchase_orders_AggregateId"";
+                    ALTER TABLE inventory.inventory_timeline_events ADD COLUMN IF NOT EXISTS ""InventoryItemId"" uuid NULL;
+                    ALTER TABLE inventory.inventory_timeline_events ADD COLUMN IF NOT EXISTS ""PurchaseOrderId"" uuid NULL;
+                END IF;
+            END $$;
         ";
         await context.Database.ExecuteSqlRawAsync(createSchemasSql).ConfigureAwait(false);
 
