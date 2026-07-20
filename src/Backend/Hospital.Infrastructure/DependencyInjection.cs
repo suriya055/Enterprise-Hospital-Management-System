@@ -29,6 +29,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Logging;
 using StackExchange.Redis;
 
 namespace Hospital.Infrastructure;
@@ -51,6 +52,7 @@ public static class DependencyInjection
         var hangfireOptions = configuration.GetSection(HangfireOptions.SectionName).Get<HangfireOptions>()
             ?? new HangfireOptions();
 
+        services.AddMemoryCache();
         services.AddSingleton<IClock, SystemClock>();
         services.AddScoped<ICorrelationContext, CorrelationContext>();
 
@@ -140,13 +142,69 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Applies any pending EF Core migrations and seeds initial master data, employees, patients, doctors, appointments, EMR encounters, lab orders, pharmacy orders, billing invoices, inventory items, reporting projections, and notification templates.
+    /// Applies EF Core migrations and seeds initial data after ensuring database connectivity and schema presence.
     /// </summary>
     public static async Task ApplyMigrationsAsync(IServiceProvider services)
     {
         using IServiceScope scope = services.CreateScope();
         HospitalDbContext context = scope.ServiceProvider.GetRequiredService<HospitalDbContext>();
+        ILoggerFactory loggerFactory = scope.ServiceProvider.GetRequiredService<ILoggerFactory>();
+        ILogger logger = loggerFactory.CreateLogger("DatabaseInitializer");
+
+        int retries = 10;
+        int delaySeconds = 3;
+        bool connected = false;
+
+        for (int i = 1; i <= retries; i++)
+        {
+            try
+            {
+                logger.LogInformation("Attempting PostgreSQL database connection (Attempt {Attempt}/{Retries})...", i, retries);
+                if (await context.Database.CanConnectAsync().ConfigureAwait(false))
+                {
+                    connected = true;
+                    logger.LogInformation("Successfully connected to PostgreSQL database.");
+                    break;
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning("PostgreSQL connection attempt {Attempt} failed: {Message}", i, ex.Message);
+            }
+
+            await Task.Delay(TimeSpan.FromSeconds(delaySeconds)).ConfigureAwait(false);
+        }
+
+        if (!connected)
+        {
+            logger.LogWarning("Could not establish initial connection check; proceeding to execute Database.MigrateAsync()...");
+        }
+
+        // Ensure all application schemas exist prior to executing migrations
+        string createSchemasSql = @"
+            CREATE SCHEMA IF NOT EXISTS auth;
+            CREATE SCHEMA IF NOT EXISTS master;
+            CREATE SCHEMA IF NOT EXISTS employee;
+            CREATE SCHEMA IF NOT EXISTS patient;
+            CREATE SCHEMA IF NOT EXISTS doctor;
+            CREATE SCHEMA IF NOT EXISTS appointment;
+            CREATE SCHEMA IF NOT EXISTS emr;
+            CREATE SCHEMA IF NOT EXISTS laboratory;
+            CREATE SCHEMA IF NOT EXISTS pharmacy;
+            CREATE SCHEMA IF NOT EXISTS billing;
+            CREATE SCHEMA IF NOT EXISTS inventory;
+            CREATE SCHEMA IF NOT EXISTS reporting;
+            CREATE SCHEMA IF NOT EXISTS notification;
+        ";
+        await context.Database.ExecuteSqlRawAsync(createSchemasSql).ConfigureAwait(false);
+
+        // Apply EF Core Migrations
+        logger.LogInformation("Applying EF Core migrations...");
         await context.Database.MigrateAsync().ConfigureAwait(false);
+        logger.LogInformation("EF Core migrations applied successfully.");
+
+        // Execute Domain Seeders
+        logger.LogInformation("Executing database seeders...");
         await RbacSeeder.SeedAsync(context).ConfigureAwait(false);
 
         MasterDataSeeder masterDataSeeder = scope.ServiceProvider.GetRequiredService<MasterDataSeeder>();
@@ -184,5 +242,7 @@ public static class DependencyInjection
 
         NotificationSeeder notificationSeeder = scope.ServiceProvider.GetRequiredService<NotificationSeeder>();
         await notificationSeeder.SeedAsync().ConfigureAwait(false);
+
+        logger.LogInformation("All database seeders completed successfully.");
     }
 }

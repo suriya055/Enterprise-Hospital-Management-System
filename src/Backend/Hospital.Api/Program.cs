@@ -79,6 +79,9 @@ try
 
     WebApplication app = builder.Build();
 
+    // Ensure PostgreSQL connection, create schemas, apply EF Core migrations, and execute seeders
+    await Hospital.Infrastructure.DependencyInjection.ApplyMigrationsAsync(app.Services);
+
     app.UseSerilogRequestLogging();
     app.UseMiddleware<CorrelationIdMiddleware>();
     app.UseMiddleware<GlobalExceptionMiddleware>();
@@ -111,7 +114,7 @@ try
     app.MapGet("/health/version", () => Results.Ok(new
     {
         Name = "Enterprise Hospital Management System API",
-        Version = "0.16.0",
+        Version = "0.17.0",
         Status = "Authentication, RBAC, Master Data, Employee, Patient, Doctor, Appointment, EMR, Laboratory, Pharmacy, Billing, Inventory, Reporting & Notification Systems Ready",
     }))
     .WithName("Version");
