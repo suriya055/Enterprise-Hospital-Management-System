@@ -47,10 +47,28 @@ public static class DependencyInjection
 
         var databaseOptions = configuration.GetSection(DatabaseOptions.SectionName).Get<DatabaseOptions>()
             ?? new DatabaseOptions();
+
         string? connectionString = configuration.GetConnectionString("PostgreSQL");
         if (string.IsNullOrWhiteSpace(connectionString))
         {
+            connectionString = configuration.GetConnectionString("DefaultConnection");
+        }
+
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            connectionString = configuration["Database:ConnectionString"];
+        }
+
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
             connectionString = databaseOptions.ConnectionString;
+        }
+
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            throw new InvalidOperationException(
+                "PostgreSQL connection string is missing or uninitialized. " +
+                "Ensure 'ConnectionStrings:PostgreSQL' or 'Database:ConnectionString' is configured in appsettings.json or environment variables.");
         }
 
         var redisOptions = configuration.GetSection(RedisOptions.SectionName).Get<RedisOptions>()
