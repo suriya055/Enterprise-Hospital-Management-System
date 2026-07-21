@@ -103,6 +103,7 @@ public sealed class TokenStore : ITokenStore
             accessTokenExpiresAt = result.AccessTokenExpiresAt;
         }
 
+        Serilog.Log.Information("[WPF-TokenStore] Access & Refresh Tokens stored successfully for UserAccountId {UserAccountId}, SessionId {SessionId}", userAccountId, sessionId);
         AuthenticationStateChanged?.Invoke(this, EventArgs.Empty);
     }
 

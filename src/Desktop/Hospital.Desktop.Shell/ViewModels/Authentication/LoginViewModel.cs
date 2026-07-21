@@ -92,6 +92,7 @@ public sealed class LoginViewModel : ViewModelBase
         using IDisposable busyHandle = busyState.Begin("Signing in…");
         try
         {
+            Serilog.Log.Information("[WPF-UI] ExecuteLoginAsync initiated for identifier {Identifier}", identifier);
             string deviceName = Environment.MachineName;
             AuthClientResult result = await authClient.LoginAsync(
                 identifier,
@@ -100,6 +101,7 @@ public sealed class LoginViewModel : ViewModelBase
                 rememberMe,
                 cancellationToken);
 
+            Serilog.Log.Information("[WPF-UI] Authentication succeeded for UserAccountId {UserAccountId}. Storing token and navigating to Dashboard...", result.UserAccountId);
             tokenStore.Store(result);
             Password = string.Empty;
             navigation.NavigateTo("Dashboard");

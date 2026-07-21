@@ -60,10 +60,13 @@ public partial class MainWindow : Window
         ShowView(navigationService.CurrentLocation);
     }
 
+    public ContentControl CurrentContentHost => ContentHost;
+
     private void ShowView(string location)
     {
-        ContentHost.Content = views.TryGetValue(location, out UserControl? view)
-            ? view
-            : views["Login"];
+        bool found = views.TryGetValue(location, out UserControl? view);
+        UserControl targetView = found ? view! : views["Login"];
+        Serilog.Log.Information("[WPF-MainWindow] ShowView('{Location}') resolved UserControl type {ViewType} (Found={Found})", location, targetView.GetType().Name, found);
+        ContentHost.Content = targetView;
     }
 }

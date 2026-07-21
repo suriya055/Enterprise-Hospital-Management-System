@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
@@ -14,5 +15,8 @@
     <ProjectReference Include="..\..\..\src\Backend\Hospital.Api\Hospital.Api.csproj" />
     <ProjectReference Include="..\..\..\src\Backend\Hospital.Application\Hospital.Application.csproj" />
     <ProjectReference Include="..\..\..\src\Backend\Hospital.Infrastructure\Hospital.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\Desktop\Hospital.Desktop.Infrastructure\Hospital.Desktop.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\Desktop\Hospital.Desktop.Shell\Hospital.Desktop.Shell.csproj" />
+    <ProjectReference Include="..\..\..\src\Desktop\Hospital.Desktop.Shared\Hospital.Desktop.Shared.csproj" />
   </ItemGroup>
 </Project>

@@ -15,6 +15,7 @@ public sealed class NavigationService : INavigationService
             throw new ArgumentException("Navigation location is required.", nameof(location));
         }
 
+        Serilog.Log.Information("[WPF-Navigation] NavigateTo called for location '{Location}'", location);
         CurrentLocation = location;
         Navigated?.Invoke(this, EventArgs.Empty);
     }

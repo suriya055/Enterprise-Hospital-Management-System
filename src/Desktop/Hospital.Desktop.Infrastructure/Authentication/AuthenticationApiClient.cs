@@ -11,7 +11,9 @@ public sealed class AuthenticationApiClient(HttpClient httpClient, IOptions<Desk
     public async Task<AuthClientResult> LoginAsync(string identifier, string password, string deviceName, bool rememberMe, CancellationToken cancellationToken)
     {
         ConfigureBaseAddress();
+        Serilog.Log.Information("[WPF-HttpClient] Sending POST /api/v1/auth/login to BaseAddress {BaseAddress}", httpClient.BaseAddress);
         HttpResponseMessage response = await httpClient.PostAsJsonAsync("/api/v1/auth/login", new { identifier, password, deviceName, rememberMe }, cancellationToken);
+        Serilog.Log.Information("[WPF-HttpClient] Received HTTP {StatusCode} response from API", response.StatusCode);
         await EnsureSuccessOrThrowAsync(response, cancellationToken);
         return (await response.Content.ReadFromJsonAsync<AuthClientResult>(cancellationToken))!;
     }
