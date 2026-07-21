@@ -3,6 +3,9 @@ using Hospital.Desktop.Infrastructure;
 using Hospital.Desktop.Shared.Services;
 using Hospital.Desktop.Shell.ViewModels;
 using Hospital.Desktop.Shell.ViewModels.Authentication;
+using Hospital.Desktop.Shell.ViewModels.MasterData;
+using Hospital.Desktop.Shell.ViewModels.Operations;
+using Hospital.Desktop.Shell.ViewModels.Reporting;
 using Hospital.Desktop.Shell.Views;
 using Hospital.Observability.Logging;
 using Microsoft.Extensions.Configuration;
@@ -55,6 +58,11 @@ public partial class App : System.Windows.Application
                 services.AddTransient<ResetPasswordViewModel>();
                 services.AddTransient<ChangePasswordViewModel>();
                 services.AddTransient<SessionExpiredViewModel>();
+
+                // Workspace ViewModels
+                services.AddTransient<MasterDataDashboardViewModel>();
+                services.AddTransient<OperationsWorkspaceViewModel>();
+                services.AddTransient<ReportingWorkspaceViewModel>();
             })
             .Build();
 
