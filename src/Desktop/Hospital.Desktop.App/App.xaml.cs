@@ -26,6 +26,7 @@ public partial class App : System.Windows.Application
         host = Host.CreateDefaultBuilder(e.Args)
             .ConfigureAppConfiguration((context, configuration) =>
             {
+                configuration.SetBasePath(AppDomain.CurrentDomain.BaseDirectory);
                 configuration.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
                 configuration.AddJsonFile(
                     $"appsettings.{context.HostingEnvironment.EnvironmentName}.json",
