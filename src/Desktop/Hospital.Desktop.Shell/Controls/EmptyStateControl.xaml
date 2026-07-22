@@ -1,0 +1,41 @@
+<UserControl x:Class="Hospital.Desktop.Shell.Controls.EmptyStateControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="EmptyRoot">
+    <Border Padding="32"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <!-- Icon -->
+            <Border Width="64" Height="64"
+                    CornerRadius="32"
+                    Background="{StaticResource BrushCanvasBg}"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,16">
+                <TextBlock Text="{Binding Icon, ElementName=EmptyRoot}"
+                           FontSize="32"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+
+            <!-- Title -->
+            <TextBlock Text="{Binding Title, ElementName=EmptyRoot}"
+                       Style="{StaticResource SectionTitleStyle}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,8" />
+
+            <!-- Message -->
+            <TextBlock Text="{Binding Message, ElementName=EmptyRoot}"
+                       Style="{StaticResource BodyStyle}"
+                       Foreground="{StaticResource BrushTextSecondary}"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       MaxWidth="400"
+                       Margin="0,0,0,20" />
+
+            <!-- Action Button Slot -->
+            <ContentPresenter Content="{Binding ActionContent, ElementName=EmptyRoot}"
+                              HorizontalAlignment="Center" />
+        </StackPanel>
+    </Border>
+</UserControl>

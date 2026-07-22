@@ -1,0 +1,46 @@
+<UserControl x:Class="Hospital.UI.DataDisplay.SectionHeader"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Name="SectionRoot">
+    <StackPanel Margin="0,0,0,12">
+        <DockPanel LastChildFill="True" Margin="0,0,0,6">
+            <!-- Right-Side Optional Action Content Slot -->
+            <ContentPresenter DockPanel.Dock="Right"
+                              Content="{Binding ActionContent, ElementName=SectionRoot}"
+                              VerticalAlignment="Center" />
+
+            <!-- Left-Side Title, Badge & Subtitle -->
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title, ElementName=SectionRoot}"
+                           Style="{StaticResource SectionTitleStyle}"
+                           VerticalAlignment="Center" />
+
+                <!-- Optional Badge Tag -->
+                <Border x:Name="BadgeBorder"
+                        Background="{StaticResource BrushPrimaryLight}"
+                        CornerRadius="{StaticResource RadiusSmall}"
+                        Padding="6,2"
+                        Margin="8,0,0,0"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed">
+                    <TextBlock Text="{Binding Badge, ElementName=SectionRoot}"
+                               Foreground="{StaticResource BrushPrimary}"
+                               FontWeight="Bold"
+                               FontSize="11" />
+                </Border>
+
+                <!-- Optional Description Text -->
+                <TextBlock Text="{Binding Description, ElementName=SectionRoot}"
+                           Style="{StaticResource CaptionStyle}"
+                           Margin="12,0,0,0"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Optional Section Divider Line -->
+        <Border x:Name="DividerLine"
+                BorderBrush="{StaticResource BrushBorderLight}"
+                BorderThickness="0,0,0,1"
+                Margin="0,2,0,0" />
+    </StackPanel>
+</UserControl>

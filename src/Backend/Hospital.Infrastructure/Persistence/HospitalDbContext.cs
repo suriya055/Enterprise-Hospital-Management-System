@@ -112,6 +112,12 @@ public sealed class HospitalDbContext(DbContextOptions<HospitalDbContext> option
 
     public DbSet<PatientIdentifier> PatientIdentifiers => Set<PatientIdentifier>();
 
+    public DbSet<EmergencyContact> EmergencyContacts => Set<EmergencyContact>();
+
+    public DbSet<PatientInsurance> PatientInsurances => Set<PatientInsurance>();
+
+    public DbSet<PatientClinicalProfile> PatientClinicalProfiles => Set<PatientClinicalProfile>();
+
     public DbSet<PatientRegistrationHistory> PatientRegistrationHistories => Set<PatientRegistrationHistory>();
 
     public DbSet<PatientRelationship> PatientRelationships => Set<PatientRelationship>();
@@ -532,19 +538,53 @@ public sealed class HospitalDbContext(DbContextOptions<HospitalDbContext> option
             entity.Property(x => x.LastName).HasMaxLength(64).IsRequired();
             entity.Property(x => x.MiddleName).HasMaxLength(64);
             entity.Property(x => x.Gender).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.NationalId).HasMaxLength(64);
             entity.Property(x => x.Phone).HasMaxLength(64);
             entity.Property(x => x.Email).HasMaxLength(256);
 
-            entity.HasIndex(x => new { x.TenantId, x.Mrn }).IsUnique();
-            entity.HasIndex(x => new { x.TenantId, x.Status });
-            entity.HasIndex(x => new { x.TenantId, x.PrimaryDoctorId });
+            entity.HasIndex(x => x.Mrn).IsUnique();
+            entity.HasIndex(x => x.NationalId);
+            entity.HasIndex(x => x.Phone);
+            entity.HasIndex(x => x.DateOfBirth);
+            entity.HasIndex(x => x.LastName);
+            entity.HasIndex(x => x.Status);
             entity.HasQueryFilter(x => !x.IsDeleted);
 
             entity.HasMany(x => x.Identifiers).WithOne().HasForeignKey(x => x.PatientId);
+            entity.HasMany(x => x.EmergencyContacts).WithOne().HasForeignKey(x => x.PatientId);
+            entity.HasMany(x => x.InsurancePolicies).WithOne().HasForeignKey(x => x.PatientId);
+            entity.HasOne(x => x.ClinicalProfile).WithOne().HasForeignKey<PatientClinicalProfile>(x => x.PatientId);
             entity.HasMany(x => x.RegistrationHistories).WithOne().HasForeignKey(x => x.PatientId);
-            entity.HasMany(x => x.Relationships).WithOne().HasForeignKey(x => x.PatientId);
             entity.HasMany(x => x.Consents).WithOne().HasForeignKey(x => x.PatientId);
             entity.HasMany(x => x.TimelineEvents).WithOne().HasForeignKey(x => x.PatientId);
+        });
+
+        modelBuilder.Entity<EmergencyContact>(entity =>
+        {
+            entity.ToTable("emergency_contacts", "patient");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Name).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.Relationship).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.Phone).HasMaxLength(64).IsRequired();
+            entity.HasIndex(x => new { x.PatientId, x.Priority });
+        });
+
+        modelBuilder.Entity<PatientInsurance>(entity =>
+        {
+            entity.ToTable("patient_insurances", "patient");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ProviderName).HasMaxLength(128).IsRequired();
+            entity.Property(x => x.PolicyNumber).HasMaxLength(128).IsRequired();
+            entity.HasIndex(x => x.PolicyNumber);
+            entity.HasIndex(x => new { x.PatientId, x.IsPrimary });
+        });
+
+        modelBuilder.Entity<PatientClinicalProfile>(entity =>
+        {
+            entity.ToTable("patient_clinical_profiles", "patient");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.BloodGroup).HasMaxLength(16).IsRequired();
+            entity.HasIndex(x => x.PatientId).IsUnique();
         });
 
         modelBuilder.Entity<PatientIdentifier>(entity =>

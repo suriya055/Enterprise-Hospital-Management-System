@@ -27,6 +27,9 @@ dotnet build EnterpriseHospital.sln
 
 # 5. Run ASP.NET Core API Host
 dotnet run --project src/Backend/Hospital.Api/Hospital.Api.csproj
+
+# 6. Run WPF desktop
+dotnet run --project src\Desktop\Hospital.Desktop.App\Hospital.Desktop.App.csproj
 ```
 
 The Docker API starts on `http://localhost:5000`. Its health endpoint is `http://localhost:5000/health`.

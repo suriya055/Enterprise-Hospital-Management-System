@@ -21,6 +21,7 @@
     <PackageReference Include="Serilog.Sinks.File" />
     <ProjectReference Include="..\Hospital.Desktop.Infrastructure\Hospital.Desktop.Infrastructure.csproj" />
     <ProjectReference Include="..\Hospital.Desktop.Shell\Hospital.Desktop.Shell.csproj" />
+    <ProjectReference Include="..\Hospital.UI\Hospital.UI.csproj" />
     <ProjectReference Include="..\..\Shared\Hospital.Observability\Hospital.Observability.csproj" />
   </ItemGroup>
 </Project>

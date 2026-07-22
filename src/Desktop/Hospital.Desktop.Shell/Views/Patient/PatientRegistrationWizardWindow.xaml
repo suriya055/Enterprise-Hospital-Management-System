@@ -1,0 +1,284 @@
+<Window x:Class="Hospital.Desktop.Shell.Views.Patient.PatientRegistrationWizardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Hospital.Desktop.Shell.Controls"
+        Title="Master Patient Index (MPI) - Guided Patient Registration Wizard"
+        Height="700"
+        Width="900"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BrushCanvasBg}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <!-- Header Title -->
+            <RowDefinition Height="Auto" />
+            <!-- Visual Stepper Progress Bar -->
+            <RowDefinition Height="Auto" />
+            <!-- Validation Error Banner -->
+            <RowDefinition Height="Auto" />
+            <!-- Active Step Content Area -->
+            <RowDefinition Height="*" />
+            <!-- Bottom Navigation Bar -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header Title -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{Binding StepTitle}" />
+            <TextBlock Style="{StaticResource CaptionStyle}"
+                       Text="Complete all registration steps to verify patient identity and issue an authoritative facility MRN." />
+        </StackPanel>
+
+        <!-- Visual Multi-Stage Stepper Header Bar -->
+        <Border Grid.Row="1" Background="{StaticResource BrushSurfaceWhite}" BorderBrush="{StaticResource BrushBorderLight}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Padding="16,12" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Step 1 Badge -->
+                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                    <Border Width="28" Height="28" CornerRadius="14" Background="{StaticResource BrushPrimary}" Margin="0,0,0,4">
+                        <TextBlock Text="1" Foreground="#FFFFFF" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+                    </Border>
+                    <TextBlock Text="Identity" Style="{StaticResource CaptionStyle}" FontSize="11" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Step 2 Badge -->
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                    <Border Width="28" Height="28" CornerRadius="14" Background="{StaticResource BrushPrimaryLight}" Margin="0,0,0,4">
+                        <TextBlock Text="2" Foreground="{StaticResource BrushPrimary}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+                    </Border>
+                    <TextBlock Text="Contact" Style="{StaticResource CaptionStyle}" FontSize="11" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Step 3 Badge -->
+                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                    <Border Width="28" Height="28" CornerRadius="14" Background="{StaticResource BrushPrimaryLight}" Margin="0,0,0,4">
+                        <TextBlock Text="3" Foreground="{StaticResource BrushPrimary}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+                    </Border>
+                    <TextBlock Text="Emergency" Style="{StaticResource CaptionStyle}" FontSize="11" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Step 4 Badge -->
+                <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                    <Border Width="28" Height="28" CornerRadius="14" Background="{StaticResource BrushPrimaryLight}" Margin="0,0,0,4">
+                        <TextBlock Text="4" Foreground="{StaticResource BrushPrimary}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+                    </Border>
+                    <TextBlock Text="Insurance" Style="{StaticResource CaptionStyle}" FontSize="11" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Step 5 Badge -->
+                <StackPanel Grid.Column="4" HorizontalAlignment="Center">
+                    <Border Width="28" Height="28" CornerRadius="14" Background="{StaticResource BrushPrimaryLight}" Margin="0,0,0,4">
+                        <TextBlock Text="5" Foreground="{StaticResource BrushPrimary}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+                    </Border>
+                    <TextBlock Text="Clinical" Style="{StaticResource CaptionStyle}" FontSize="11" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Step 6 Badge -->
+                <StackPanel Grid.Column="5" HorizontalAlignment="Center">
+                    <Border Width="28" Height="28" CornerRadius="14" Background="{StaticResource BrushPrimaryLight}" Margin="0,0,0,4">
+                        <TextBlock Text="6" Foreground="{StaticResource BrushPrimary}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+                    </Border>
+                    <TextBlock Text="Review" Style="{StaticResource CaptionStyle}" FontSize="11" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Validation Error Banner -->
+        <Border Grid.Row="2"
+                Background="{StaticResource BrushDangerBg}"
+                BorderBrush="{StaticResource BrushDanger}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource RadiusMedium}"
+                Padding="12"
+                Margin="0,0,0,16"
+                Visibility="{Binding ValidationMessage, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="⚠️ " Foreground="{StaticResource BrushDanger}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ValidationMessage}" Foreground="{StaticResource BrushDanger}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <!-- Wizard Steps Content Region -->
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+            <Border Style="{StaticResource ElevatedCardStyle}" Padding="24">
+                <Grid>
+                    <!-- Step 1: Identity & Demographics -->
+                    <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="FIRST NAME *" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16" />
+
+                        <TextBlock Text="MIDDLE NAME" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding MiddleName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16" />
+
+                        <TextBlock Text="LAST NAME *" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16" />
+
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="GENDER *" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                                <ComboBox SelectedValue="{Binding Gender, Mode=TwoWay}" Height="36">
+                                    <ComboBoxItem Content="MALE" IsSelected="True" />
+                                    <ComboBoxItem Content="FEMALE" />
+                                    <ComboBoxItem Content="OTHER" />
+                                    <ComboBoxItem Content="UNSPECIFIED" />
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="GOVERNMENT / NATIONAL ID" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                                <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding NationalId, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Step 2: Contact Info -->
+                    <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="PHONE NUMBER *" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16" />
+
+                        <TextBlock Text="EMAIL ADDRESS" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16" />
+
+                        <TextBlock Text="STREET ADDRESS" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding StreetAddress, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16" />
+
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="CITY" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                                <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding City, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="POSTAL CODE" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                                <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding PostalCode, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Step 3: Emergency Contacts -->
+                    <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource BoolToVisibility}}">
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="100" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox Grid.Column="0" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding EmergencyName, UpdateSourceTrigger=PropertyChanged}" Tag="Contact Name" />
+                            <TextBox Grid.Column="2" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding EmergencyRelationship, UpdateSourceTrigger=PropertyChanged}" Tag="Relationship" />
+                            <TextBox Grid.Column="4" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding EmergencyPhone, UpdateSourceTrigger=PropertyChanged}" Tag="Phone" />
+                            <Button Grid.Column="6" Content="➕ Add" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding AddEmergencyContactCommand}" />
+                        </Grid>
+
+                        <DataGrid ItemsSource="{Binding EmergencyContacts}" Style="{StaticResource ModernDataGridStyle}" Height="180">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Priority" Binding="{Binding Priority}" Width="80" />
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="160" />
+                                <DataGridTextColumn Header="Relationship" Binding="{Binding Relationship}" Width="140" />
+                                <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+
+                    <!-- Step 4: Insurance Policies -->
+                    <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource BoolToVisibility}}">
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="100" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding InsuranceProvider, UpdateSourceTrigger=PropertyChanged}" Tag="Provider Name" />
+                            <TextBox Grid.Column="2" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding InsurancePolicyNumber, UpdateSourceTrigger=PropertyChanged}" Tag="Policy Number" />
+                            <Button Grid.Column="4" Content="➕ Add Policy" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding AddInsurancePolicyCommand}" />
+                        </Grid>
+
+                        <DataGrid ItemsSource="{Binding InsurancePolicies}" Style="{StaticResource ModernDataGridStyle}" Height="180">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Provider" Binding="{Binding ProviderName}" Width="180" />
+                                <DataGridTextColumn Header="Policy #" Binding="{Binding PolicyNumber}" Width="160" />
+                                <DataGridTextColumn Header="Coverage %" Binding="{Binding CoveragePercentage}" Width="100" />
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+
+                    <!-- Step 5: Clinical Profile & Alerts -->
+                    <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="KNOWN ALLERGIES (E.G. PENICILLIN, LATEX)" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding Allergies, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16" />
+
+                        <TextBlock Text="MEDICAL ALERTS / HIGH-RISK FLAGS" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding MedicalAlerts, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16" />
+
+                        <TextBlock Text="CHRONIC CONDITIONS" Style="{StaticResource LabelStyle}" Margin="0,0,0,4" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding ChronicConditions, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16" />
+
+                        <CheckBox Content="Mark Record as Confidential (V.I.P. / Restricted Access)" IsChecked="{Binding IsConfidential}" Margin="0,8,0,0" />
+                    </StackPanel>
+
+                    <!-- Step 6: Review & Submit -->
+                    <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="Patient Verification Summary" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,12" />
+                        <Border Background="{StaticResource BrushCanvasBg}" CornerRadius="{StaticResource RadiusMedium}" Padding="16">
+                            <StackPanel>
+                                <TextBlock Text="{Binding FirstName, StringFormat='First Name: \{0\}'}" Style="{StaticResource BodyStyle}" Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding LastName, StringFormat='Last Name: \{0\}'}" Style="{StaticResource BodyStyle}" Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding Gender, StringFormat='Gender: \{0\}'}" Style="{StaticResource BodyStyle}" Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding Phone, StringFormat='Phone: \{0\}'}" Style="{StaticResource BodyStyle}" Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding NationalId, StringFormat='National ID: \{0\}'}" Style="{StaticResource BodyStyle}" Margin="0,0,0,4" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </ScrollViewer>
+
+        <!-- Navigation Action Buttons -->
+        <Border Grid.Row="4" Background="{StaticResource BrushSurfaceWhite}" BorderBrush="{StaticResource BrushBorderLight}" BorderThickness="0,1,0,0" Padding="0,16,0,0" Margin="0,16,0,0">
+            <DockPanel LastChildFill="True">
+                <Button Content="◀ Previous Step"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding PreviousStepCommand}"
+                        Width="140"
+                        DockPanel.Dock="Left" />
+
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                    <Button Content="Next Step ►"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding NextStepCommand}"
+                            Width="140" />
+
+                    <Button Content="✔ Register Patient"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding SubmitRegistrationCommand}"
+                            Width="180"
+                            Margin="12,0,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

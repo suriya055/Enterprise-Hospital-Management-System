@@ -1,0 +1,48 @@
+<UserControl x:Class="Hospital.UI.Shell.GlobalSearchBox"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Name="SearchBoxRoot">
+    <Button Command="{Binding Command, ElementName=SearchBoxRoot}"
+            CommandParameter="{Binding CommandParameter, ElementName=SearchBoxRoot}"
+            Width="350"
+            Height="34"
+            Padding="12,0"
+            BorderThickness="1"
+            BorderBrush="#1FFFFFFF"
+            Background="#274B69"
+            ToolTip="Global Search Patients, Doctors, Modules, Reports (Ctrl+K)"
+            AutomationProperties.Name="Global application search bar"
+            Cursor="Hand">
+        <Button.Template>
+            <ControlTemplate TargetType="Button">
+                <Border x:Name="searchBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{StaticResource RadiusMedium}"
+                        Padding="{TemplateBinding Padding}">
+                    <DockPanel LastChildFill="True">
+                        <!-- Keybinding Badge -->
+                        <Border DockPanel.Dock="Right" Background="#1AFFFFFF" CornerRadius="{StaticResource RadiusSmall}" Padding="6,2" VerticalAlignment="Center">
+                            <TextBlock Text="Ctrl + K" FontSize="10" Foreground="{StaticResource BrushTextMuted}" FontWeight="SemiBold" />
+                        </Border>
+
+                        <!-- Search Icon & Placeholder Text -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="🔍 " FontSize="12" Foreground="{StaticResource BrushTextMuted}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <TextBlock Text="{Binding PlaceholderText, ElementName=SearchBoxRoot, FallbackValue='Search patients, modules, reports...'}"
+                                       FontSize="12"
+                                       Foreground="{StaticResource BrushTextMuted}"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="searchBorder" Property="Background" Value="#315D82" />
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Button.Template>
+    </Button>
+</UserControl>

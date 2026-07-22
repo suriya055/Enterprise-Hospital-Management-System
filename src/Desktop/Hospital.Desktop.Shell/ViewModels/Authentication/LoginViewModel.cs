@@ -9,9 +9,7 @@ namespace Hospital.Desktop.Shell.ViewModels.Authentication;
 /// </summary>
 public sealed class LoginViewModel : ViewModelBase
 {
-    private readonly IAuthenticationApiClient authClient;
-    private readonly ITokenStore tokenStore;
-    private readonly INavigationService navigation;
+    private readonly IAuthenticationService authService;
     private readonly IBusyStateService busyState;
 
     private string identifier = string.Empty;
@@ -21,19 +19,16 @@ public sealed class LoginViewModel : ViewModelBase
     private bool rememberMe;
 
     public LoginViewModel(
-        IAuthenticationApiClient authClient,
-        ITokenStore tokenStore,
-        INavigationService navigation,
+        IAuthenticationService authService,
         IBusyStateService busyState)
     {
-        this.authClient = authClient;
-        this.tokenStore = tokenStore;
-        this.navigation = navigation;
+        this.authService = authService;
         this.busyState = busyState;
 
         LoginCommand = new AsyncRelayCommand(ExecuteLoginAsync, CanLogin);
-        NavigateToForgotPasswordCommand = new RelayCommand(() => navigation.NavigateTo("ForgotPassword"));
     }
+
+    public event EventHandler? LoginSucceeded;
 
     public string Identifier
     {
@@ -80,8 +75,6 @@ public sealed class LoginViewModel : ViewModelBase
 
     public AsyncRelayCommand LoginCommand { get; }
 
-    public RelayCommand NavigateToForgotPasswordCommand { get; }
-
     private bool CanLogin() =>
         !string.IsNullOrWhiteSpace(Identifier) &&
         !string.IsNullOrWhiteSpace(Password);
@@ -89,22 +82,17 @@ public sealed class LoginViewModel : ViewModelBase
     private async Task ExecuteLoginAsync(CancellationToken cancellationToken)
     {
         ClearError();
-        using IDisposable busyHandle = busyState.Begin("Signing in…");
+        using IDisposable busyHandle = busyState.Begin("Authenticating…");
         try
         {
-            Serilog.Log.Information("[WPF-UI] ExecuteLoginAsync initiated for identifier {Identifier}", identifier);
-            string deviceName = Environment.MachineName;
-            AuthClientResult result = await authClient.LoginAsync(
-                identifier,
-                password,
-                deviceName,
-                rememberMe,
-                cancellationToken);
-
-            Serilog.Log.Information("[WPF-UI] Authentication succeeded for UserAccountId {UserAccountId}. Storing token and navigating to Dashboard...", result.UserAccountId);
-            tokenStore.Store(result);
-            Password = string.Empty;
-            navigation.NavigateTo("Dashboard");
+            Serilog.Log.Information("[WPF-UI] Initiating login for identifier {Identifier}", identifier);
+            bool success = await authService.LoginAsync(identifier, password, rememberMe, cancellationToken);
+            if (success)
+            {
+                Serilog.Log.Information("[WPF-UI] Authentication succeeded. Invoking LoginSucceeded event...");
+                Password = string.Empty;
+                LoginSucceeded?.Invoke(this, EventArgs.Empty);
+            }
         }
         catch (TaskCanceledException)
         {

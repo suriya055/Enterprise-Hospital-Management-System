@@ -1,7 +1,25 @@
 using Hospital.Application.MasterData.Models;
 using Hospital.Application.Patient.Models;
+using Hospital.Domain.Patient;
 
 namespace Hospital.Application.Patient.Abstractions;
+
+public interface IPatientRepository
+{
+    Task<Domain.Patient.Patient?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+
+    Task<Domain.Patient.Patient?> GetByMrnAsync(string mrn, CancellationToken cancellationToken = default);
+
+    Task<PagedResult<PatientDto>> SearchAsync(string? searchTerm, string? genderFilter, string? statusFilter, int pageNumber = 1, int pageSize = 20, CancellationToken cancellationToken = default);
+
+    Task<List<DuplicateMatchResult>> CheckDuplicatesAsync(string firstName, string lastName, DateTimeOffset dateOfBirth, string? nationalId, string? phone, CancellationToken cancellationToken = default);
+
+    Task AddAsync(Domain.Patient.Patient patient, CancellationToken cancellationToken = default);
+
+    Task UpdateAsync(Domain.Patient.Patient patient, CancellationToken cancellationToken = default);
+
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+}
 
 public interface IMrnGenerator
 {
@@ -16,14 +34,4 @@ public interface IPatientIdentityResolutionService
 public interface IPatientSearchEngine
 {
     Task<PagedResult<PatientDto>> SearchPatientsAsync(string? searchTerm, int pageNumber = 1, int pageSize = 20, CancellationToken cancellationToken = default);
-}
-
-public interface IPatientInsuranceIntegration
-{
-    Task<bool> VerifyCoverageAsync(Guid patientId, string insurancePolicyNumber, CancellationToken cancellationToken = default);
-}
-
-public interface IPatientEmrIntegration
-{
-    Task RecordEncounterSnapshotAsync(Guid patientId, string encounterDetails, CancellationToken cancellationToken = default);
 }

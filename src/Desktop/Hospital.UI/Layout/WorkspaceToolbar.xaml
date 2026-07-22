@@ -1,0 +1,21 @@
+<UserControl x:Class="Hospital.UI.Layout.WorkspaceToolbar"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Name="ToolbarRoot">
+    <Border Background="{StaticResource BrushSurfaceWhite}"
+            BorderBrush="{StaticResource BrushBorderLight}"
+            BorderThickness="0,0,0,1"
+            Padding="24,8">
+        <DockPanel LastChildFill="True">
+            <!-- Right-Aligned Action Buttons -->
+            <ContentPresenter DockPanel.Dock="Right"
+                              Content="{Binding ActionContent, ElementName=ToolbarRoot}"
+                              VerticalAlignment="Center" />
+
+            <!-- Left-Aligned Security Context / Badges -->
+            <ContentPresenter DockPanel.Dock="Left"
+                              Content="{Binding InfoContent, ElementName=ToolbarRoot}"
+                              VerticalAlignment="Center" />
+        </DockPanel>
+    </Border>
+</UserControl>

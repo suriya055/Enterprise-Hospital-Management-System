@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Hospital.UI;component/Resources/Colors.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Hospital.UI;component/Resources/Typography.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Hospital.UI;component/Resources/Spacing.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Hospital.UI;component/Resources/Buttons.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Hospital.UI;component/Resources/Cards.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Hospital.UI;component/Resources/DataGrid.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

@@ -1,0 +1,43 @@
+<UserControl x:Class="Hospital.Desktop.Shell.Controls.KpiCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="CardRoot">
+    <Border Style="{StaticResource ElevatedCardStyle}" Padding="16">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Row: Title & Icon -->
+            <Grid Grid.Row="0" Margin="0,0,0,8">
+                <TextBlock Text="{Binding Title, ElementName=CardRoot}"
+                           Style="{StaticResource CardTitleStyle}"
+                           VerticalAlignment="Center" />
+                <Border HorizontalAlignment="Right"
+                        Width="32" Height="32"
+                        CornerRadius="{StaticResource RadiusSmall}"
+                        Background="{StaticResource BrushPrimaryLight}">
+                    <TextBlock Text="{Binding Icon, ElementName=CardRoot}"
+                               FontSize="16"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                </Border>
+            </Grid>
+
+            <!-- Middle Row: Value -->
+            <TextBlock Grid.Row="1"
+                       Text="{Binding Value, ElementName=CardRoot}"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource BrushTextPrimary}"
+                       Margin="0,0,0,4" />
+
+            <!-- Bottom Row: Subtext / Trend -->
+            <TextBlock Grid.Row="2"
+                       Text="{Binding Subtext, ElementName=CardRoot}"
+                       Style="{StaticResource CaptionStyle}" />
+        </Grid>
+    </Border>
+</UserControl>

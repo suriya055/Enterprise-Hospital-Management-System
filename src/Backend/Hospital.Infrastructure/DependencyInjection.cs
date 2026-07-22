@@ -100,6 +100,9 @@ public static class DependencyInjection
         services.AddScoped<EmployeeSeeder>();
 
         // Patient Infrastructure (Phase 07)
+        services.AddScoped<Hospital.Application.Patient.Abstractions.IPatientRepository, Patient.PatientRepository>();
+        services.AddScoped<Hospital.Application.Patient.Abstractions.IMrnGenerator, Patient.DefaultMrnGenerator>();
+        services.AddScoped<Hospital.Application.Patient.Services.IPatientCoreService, Hospital.Application.Patient.Services.PatientCoreService>();
         services.AddScoped<PatientSeeder>();
 
         // Doctor Infrastructure (Phase 08)
@@ -229,6 +232,87 @@ public static class DependencyInjection
                     ALTER TABLE inventory.inventory_timeline_events ADD COLUMN IF NOT EXISTS ""PurchaseOrderId"" uuid NULL;
                 END IF;
             END $$;
+
+            CREATE TABLE IF NOT EXISTS patient.emergency_contacts (
+                ""Id"" uuid NOT NULL PRIMARY KEY,
+                ""PatientId"" uuid NOT NULL,
+                ""Name"" character varying(128) NOT NULL,
+                ""Relationship"" character varying(64) NOT NULL,
+                ""Phone"" character varying(64) NOT NULL,
+                ""Address"" text NULL,
+                ""Priority"" integer NOT NULL,
+                ""IsNextOfKin"" boolean NOT NULL,
+                ""CreatedAt"" timestamp with time zone NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS patient.patient_insurances (
+                ""Id"" uuid NOT NULL PRIMARY KEY,
+                ""PatientId"" uuid NOT NULL,
+                ""ProviderName"" character varying(128) NOT NULL,
+                ""PolicyNumber"" character varying(128) NOT NULL,
+                ""GroupNumber"" text NULL,
+                ""CoveragePercentage"" numeric NOT NULL,
+                ""StartDate"" timestamp with time zone NOT NULL,
+                ""EndDate"" timestamp with time zone NULL,
+                ""IsPrimary"" boolean NOT NULL,
+                ""Status"" text NOT NULL,
+                ""CreatedAt"" timestamp with time zone NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS patient.patient_clinical_profiles (
+                ""Id"" uuid NOT NULL PRIMARY KEY,
+                ""PatientId"" uuid NOT NULL UNIQUE,
+                ""BloodGroup"" character varying(16) NOT NULL,
+                ""Allergies"" text NOT NULL,
+                ""MedicalAlerts"" text NOT NULL,
+                ""ChronicConditions"" text NOT NULL,
+                ""HighRiskFlags"" text NOT NULL,
+                ""LastUpdatedBy"" text NOT NULL,
+                ""UpdatedAt"" timestamp with time zone NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS patient.patient_consents (
+                ""Id"" uuid NOT NULL PRIMARY KEY,
+                ""PatientId"" uuid NOT NULL,
+                ""ConsentType"" character varying(64) NOT NULL,
+                ""IsGranted"" boolean NOT NULL,
+                ""Notes"" text NULL,
+                ""UpdatedAt"" timestamp with time zone NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS patient.patient_consent_versions (
+                ""Id"" uuid NOT NULL PRIMARY KEY,
+                ""ConsentId"" uuid NOT NULL,
+                ""VersionNumber"" integer NOT NULL,
+                ""IsGranted"" boolean NOT NULL,
+                ""UpdatedBy"" text NOT NULL,
+                ""Notes"" text NULL,
+                ""EffectiveFrom"" timestamp with time zone NOT NULL,
+                ""ExpirationDate"" timestamp with time zone NULL,
+                ""RevokedBy"" text NULL,
+                ""RevokedAt"" timestamp with time zone NULL
+            );
+
+            ALTER TABLE patient.patient_consent_versions ADD COLUMN IF NOT EXISTS ""ConsentId"" uuid NULL;
+            ALTER TABLE patient.patient_consent_versions ADD COLUMN IF NOT EXISTS ""VersionNumber"" integer NOT NULL DEFAULT 1;
+            ALTER TABLE patient.patient_consent_versions ADD COLUMN IF NOT EXISTS ""IsGranted"" boolean NOT NULL DEFAULT true;
+            ALTER TABLE patient.patient_consent_versions ADD COLUMN IF NOT EXISTS ""UpdatedBy"" text NULL;
+            ALTER TABLE patient.patient_consent_versions ADD COLUMN IF NOT EXISTS ""Notes"" text NULL;
+            ALTER TABLE patient.patient_consent_versions ADD COLUMN IF NOT EXISTS ""EffectiveFrom"" timestamp with time zone NULL;
+            ALTER TABLE patient.patient_consent_versions ADD COLUMN IF NOT EXISTS ""ExpirationDate"" timestamp with time zone NULL;
+            ALTER TABLE patient.patient_consent_versions ADD COLUMN IF NOT EXISTS ""RevokedBy"" text NULL;
+            ALTER TABLE patient.patient_consent_versions ADD COLUMN IF NOT EXISTS ""RevokedAt"" timestamp with time zone NULL;
+
+            ALTER TABLE patient.patients ADD COLUMN IF NOT EXISTS ""NationalId"" character varying(64) NULL;
+            ALTER TABLE patient.patients ADD COLUMN IF NOT EXISTS ""StreetAddress"" text NULL;
+            ALTER TABLE patient.patients ADD COLUMN IF NOT EXISTS ""City"" text NULL;
+            ALTER TABLE patient.patients ADD COLUMN IF NOT EXISTS ""PostalCode"" text NULL;
+            ALTER TABLE patient.patients ADD COLUMN IF NOT EXISTS ""OriginalFacilityId"" uuid NULL;
+
+            ALTER TABLE patient.patient_timeline_events ADD COLUMN IF NOT EXISTS ""Category"" integer NOT NULL DEFAULT 1;
+            ALTER TABLE patient.patient_timeline_events ADD COLUMN IF NOT EXISTS ""CorrelationId"" text NULL;
+            ALTER TABLE patient.patient_timeline_events ADD COLUMN IF NOT EXISTS ""Workstation"" text NULL;
+            ALTER TABLE patient.patient_timeline_events ADD COLUMN IF NOT EXISTS ""Module"" text NULL;
         ";
         await context.Database.ExecuteSqlRawAsync(createSchemasSql).ConfigureAwait(false);
 

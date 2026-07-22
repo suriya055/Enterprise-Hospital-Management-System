@@ -1,0 +1,107 @@
+<UserControl x:Class="Hospital.Desktop.Shell.Views.Patient.PatientProfileDrawer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource Hospital.Brush.Surface}"
+             FontFamily="{DynamicResource Hospital.Font.Primary}">
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <DockPanel Grid.Row="0" Margin="0,0,0,16">
+      <Button Content="✕ Close"
+              Style="{DynamicResource Hospital.Button.Secondary}"
+              Command="{Binding CloseCommand}"
+              DockPanel.Dock="Right"
+              Width="90" />
+      <StackPanel>
+        <TextBlock Style="{DynamicResource Hospital.Heading}" Text="{Binding PatientDetail.FullName, FallbackValue='Patient Profile'}" />
+        <TextBlock Style="{DynamicResource Hospital.SubHeading}" Text="{Binding PatientDetail.Mrn, StringFormat='MRN: \{0\}'}" />
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Content Sections -->
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <!-- Demographics Card -->
+        <Border Background="{DynamicResource Hospital.Brush.Background}" BorderBrush="{DynamicResource Hospital.Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+          <StackPanel>
+            <TextBlock Text="Demographics &amp; Identity" FontSize="14" FontWeight="Bold" Margin="0,0,0,8" />
+            <TextBlock Text="{Binding PatientDetail.Gender, StringFormat='Gender: \{0\}'}" Margin="0,0,0,4" />
+            <TextBlock Text="{Binding PatientDetail.DateOfBirth, StringFormat='Date of Birth: \{0:yyyy-MM-dd\}'}" Margin="0,0,0,4" />
+            <TextBlock Text="{Binding PatientDetail.NationalId, StringFormat='National ID: \{0\}'}" Margin="0,0,0,4" />
+            <TextBlock Text="{Binding PatientDetail.Phone, StringFormat='Phone: \{0\}'}" Margin="0,0,0,4" />
+            <TextBlock Text="{Binding PatientDetail.Email, StringFormat='Email: \{0\}'}" Margin="0,0,0,4" />
+          </StackPanel>
+        </Border>
+
+        <!-- Emergency Contacts Card -->
+        <Border Background="{DynamicResource Hospital.Brush.Background}" BorderBrush="{DynamicResource Hospital.Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+          <StackPanel>
+            <TextBlock Text="Emergency Contacts" FontSize="14" FontWeight="Bold" Margin="0,0,0,8" />
+            <ItemsControl ItemsSource="{Binding PatientDetail.EmergencyContacts}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="0,4">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Width="160" />
+                      <TextBlock Text="{Binding Relationship}" Width="120" Foreground="#6B7280" />
+                      <TextBlock Text="{Binding Phone}" Width="140" />
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <!-- Insurance Policies Card -->
+        <Border Background="{DynamicResource Hospital.Brush.Background}" BorderBrush="{DynamicResource Hospital.Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+          <StackPanel>
+            <TextBlock Text="Insurance Coverage" FontSize="14" FontWeight="Bold" Margin="0,0,0,8" />
+            <ItemsControl ItemsSource="{Binding PatientDetail.InsurancePolicies}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="0,4">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="{Binding ProviderName}" FontWeight="SemiBold" Width="180" />
+                      <TextBlock Text="{Binding PolicyNumber, StringFormat='Policy #: \{0\}'}" Width="160" />
+                      <TextBlock Text="{Binding Status}" Width="80" Foreground="#059669" />
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <!-- Timeline History Card -->
+        <Border Background="{DynamicResource Hospital.Brush.Background}" BorderBrush="{DynamicResource Hospital.Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="16">
+          <StackPanel>
+            <TextBlock Text="Typed Patient Audit Timeline" FontSize="14" FontWeight="Bold" Margin="0,0,0,12" />
+            <ItemsControl ItemsSource="{Binding PatientDetail.TimelineEvents}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="0,6">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140" />
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Grid.Column="0" Text="{Binding OccurredAt, StringFormat=\{0:yyyy-MM-dd HH:mm\}}" Foreground="#6B7280" FontSize="11" />
+                      <TextBlock Grid.Column="1" Text="{Binding Category}" FontWeight="SemiBold" Foreground="#1E40AF" />
+                      <TextBlock Grid.Column="2" Text="{Binding Description}" TextWrapping="Wrap" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

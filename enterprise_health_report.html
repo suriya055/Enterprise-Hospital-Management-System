@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enterprise Desktop Architecture & Health Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }
+        .container { max-width: 1280px; margin: 0 auto; }
+        .header { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: white; padding: 24px 32px; border-radius: 12px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .header h1 { margin: 0 0 8px 0; font-size: 26px; }
+        .header p { margin: 0; opacity: 0.9; font-size: 14px; }
+        .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+        .metric-card { background: white; border-radius: 10px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); text-align: center; }
+        .metric-card .num { font-size: 28px; font-weight: bold; margin-top: 4px; }
+        .metric-card.errors .num { color: #dc2626; }
+        .metric-card.warnings .num { color: #d97706; }
+        .metric-card.info .num { color: #0284c7; }
+        .metric-card.pass .num { color: #16a34a; }
+        .table-card { background: white; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+        th { background-color: #f1f5f9; padding: 12px 16px; font-weight: 600; color: #475569; border-bottom: 1px solid #e2e8f0; }
+        td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+        .badge-error { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+        .badge-warning { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+        .badge-info { background: #f0f9ff; color: #0284c7; border: 1px solid #bae6fd; }
+        .badge-suggestion { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Enterprise Hospital Desktop Platform Audit Report</h1>
+            <p>Generated on 2026-07-22 13:54:51 | Scanned 36 XAML Views &amp; 28 ViewModels</p>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card errors">
+                <div>Errors (Critical)</div>
+                <div class="num">0</div>
+            </div>
+            <div class="metric-card warnings">
+                <div>Warnings</div>
+                <div class="num">29</div>
+            </div>
+            <div class="metric-card info">
+                <div>Info / Tokens</div>
+                <div class="num">0</div>
+            </div>
+            <div class="metric-card pass">
+                <div>Architecture Health</div>
+                <div class="num">100% PASS</div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Severity</th>
+                        <th>Category</th>
+                        <th>File Location</th>
+                        <th>Element</th>
+                        <th>Finding &amp; Details</th>
+                        <th>Actionable Recommendation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Controls\SearchToolbar.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Authentication\ForgotPasswordView.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Authentication\ResetPasswordView.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>DesignSystem</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientProfileDrawer.xaml</code></td>
+                <td><code>&lt;Border&gt;</code></td>
+                <td>Inline color '#E5E7EB' used on <Border> BorderBrush.</td>
+                <td><em>Replace '#E5E7EB' with a Design System token like {StaticResource BrushPrimary}.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>DesignSystem</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientProfileDrawer.xaml</code></td>
+                <td><code>&lt;TextBlock&gt;</code></td>
+                <td>Inline color '#6B7280' used on <TextBlock> Foreground.</td>
+                <td><em>Replace '#6B7280' with a Design System token like {StaticResource BrushPrimary}.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>DesignSystem</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientProfileDrawer.xaml</code></td>
+                <td><code>&lt;Border&gt;</code></td>
+                <td>Inline color '#E5E7EB' used on <Border> BorderBrush.</td>
+                <td><em>Replace '#E5E7EB' with a Design System token like {StaticResource BrushPrimary}.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>DesignSystem</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientProfileDrawer.xaml</code></td>
+                <td><code>&lt;TextBlock&gt;</code></td>
+                <td>Inline color '#059669' used on <TextBlock> Foreground.</td>
+                <td><em>Replace '#059669' with a Design System token like {StaticResource BrushPrimary}.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>DesignSystem</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientProfileDrawer.xaml</code></td>
+                <td><code>&lt;Border&gt;</code></td>
+                <td>Inline color '#E5E7EB' used on <Border> BorderBrush.</td>
+                <td><em>Replace '#E5E7EB' with a Design System token like {StaticResource BrushPrimary}.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>DesignSystem</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientProfileDrawer.xaml</code></td>
+                <td><code>&lt;TextBlock&gt;</code></td>
+                <td>Inline color '#6B7280' used on <TextBlock> Foreground.</td>
+                <td><em>Replace '#6B7280' with a Design System token like {StaticResource BrushPrimary}.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>DesignSystem</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientProfileDrawer.xaml</code></td>
+                <td><code>&lt;TextBlock&gt;</code></td>
+                <td>Inline color '#1E40AF' used on <TextBlock> Foreground.</td>
+                <td><em>Replace '#1E40AF' with a Design System token like {StaticResource BrushPrimary}.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>DesignSystem</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBlock&gt;</code></td>
+                <td>Inline color '#FFFFFF' used on <TextBlock> Foreground.</td>
+                <td><em>Replace '#FFFFFF' with a Design System token like {StaticResource BrushPrimary}.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;ComboBox&gt;</code></td>
+                <td><ComboBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+            <tr class="row-warning">
+                <td><span class="badge badge-warning">WARNING</span></td>
+                <td><strong>Accessibility</strong></td>
+                <td><code>src\Desktop\Hospital.Desktop.Shell\Views\Patient\PatientRegistrationWizardWindow.xaml</code></td>
+                <td><code>&lt;TextBox&gt;</code></td>
+                <td><TextBox> is missing AutomationProperties.Name label.</td>
+                <td><em>Add AutomationProperties.Name='...' for screen readers and UI test automation.</em></td>
+            </tr>
+            
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

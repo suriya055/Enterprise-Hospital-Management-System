@@ -1,73 +1,299 @@
 <UserControl x:Class="Hospital.Desktop.Shell.Views.MasterData.MasterDataDashboardView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             Background="{DynamicResource Hospital.Brush.Background}"
-             FontFamily="{DynamicResource Hospital.Font.Primary}">
+             xmlns:controls="clr-namespace:Hospital.Desktop.Shell.Controls">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Hospital.Desktop.Shell;component/Styles/DesignSystem.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
 
-  <Grid Margin="24">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="*" />
-    </Grid.RowDefinitions>
+    <Grid Background="{StaticResource BrushCanvasBg}">
+        <Grid.RowDefinitions>
+            <!-- Workspace Header -->
+            <RowDefinition Height="Auto" />
+            <!-- Scrollable Content Surface -->
+            <RowDefinition Height="*" />
+            <!-- Live Operational Administration Footer Bar -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-    <!-- Header -->
-    <StackPanel Grid.Row="0" Margin="0,0,0,16">
-      <TextBlock Style="{DynamicResource Hospital.Heading}" Text="Organization &amp; Master Data Foundation" />
-      <TextBlock Style="{DynamicResource Hospital.SubHeading}"
-                 Text="Central foundation for hospital structure, medical, HR, financial, inventory, lab, and pharmacy masters." />
-    </StackPanel>
+        <!-- Standardized Workspace Header -->
+        <controls:WorkspaceHeader Grid.Row="0"
+                                  Icon="🏛️"
+                                  Title="Master Data &amp; Hospital Administration Workspace"
+                                  Subtitle="Central foundation for hospital organization structure, clinical service catalogs, ward/bed capacity, department masters, and enterprise system configurations.">
+            <controls:WorkspaceHeader.ActionContent>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="🔄 Refresh Cache"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding RefreshCacheCommand}"
+                            AutomationProperties.Name="Refresh cache button"
+                            Margin="0,0,8,0" />
+                    <Button Content="🖨️ Print Config"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding PrintConfigCommand}"
+                            AutomationProperties.Name="Print configuration button"
+                            Margin="0,0,8,0" />
+                    <Button Content="📤 Export Master Data"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding ExportMasterDataCommand}"
+                            AutomationProperties.Name="Export master data button"
+                            Margin="0,0,8,0" />
+                    <Button Content="📥 Import Master Data"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding ImportMasterDataCommand}"
+                            AutomationProperties.Name="Import master data button"
+                            Margin="0,0,8,0" />
+                    <Button Content="📑 Add Service Tariff"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding AddServiceCommand}"
+                            AutomationProperties.Name="Add service tariff button"
+                            Margin="0,0,8,0" />
+                    <Button Content="🛏️ Add Ward / Room"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding AddWardCommand}"
+                            AutomationProperties.Name="Add ward button"
+                            Margin="0,0,10,0" />
+                    <Button Content="🏢 Add Department"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding AddDepartmentCommand}"
+                            AutomationProperties.Name="Add department button" />
+                </StackPanel>
+            </controls:WorkspaceHeader.ActionContent>
+        </controls:WorkspaceHeader>
 
-    <!-- Refresh Action -->
-    <Button Grid.Row="1"
-            Content="Refresh Master Data"
-            Style="{DynamicResource Hospital.Button.Primary}"
-            Command="{Binding LoadDashboardCommand}"
-            HorizontalAlignment="Right"
-            Width="180"
-            Margin="0,0,0,16" />
+        <!-- Main Workstation Scroll Surface -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24">
+            <StackPanel>
+                
+                <!-- SECTION 1: 6 EXECUTIVE ADMINISTRATION KPI CARDS -->
+                <UniformGrid Columns="6" Margin="0,0,0,20">
+                    <controls:KpiCard Title="Hospital Departments"
+                                      Value="{Binding TotalDepartmentsCount, StringFormat=\{0\} Depts, FallbackValue='18 Depts'}"
+                                      Subtext="Operational clinical &amp; admin"
+                                      Icon="🏥"
+                                      Margin="0,0,10,0" />
 
-    <!-- Main Content -->
-    <Grid Grid.Row="2">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="1*" />
-        <ColumnDefinition Width="2*" />
-      </Grid.ColumnDefinitions>
+                    <controls:KpiCard Title="Wards &amp; Rooms"
+                                      Value="{Binding TotalBedsCount, StringFormat=\{0\} Beds, FallbackValue='240 Beds'}"
+                                      Subtext="Active inpatient capacity"
+                                      Icon="🛏"
+                                      Margin="0,0,10,0" />
 
-      <!-- Hospital Profile Card -->
-      <Border Grid.Column="0"
-              Margin="0,0,12,0"
-              Padding="16"
-              CornerRadius="8"
-              Background="{DynamicResource Hospital.Brush.Surface}"
-              BorderBrush="{DynamicResource Hospital.Brush.Border}"
-              BorderThickness="1">
-        <StackPanel>
-          <TextBlock Text="Hospital Profile" FontWeight="Bold" FontSize="16" Margin="0,0,0,12" />
-          <TextBlock Text="Name:" FontWeight="SemiBold" />
-          <TextBlock Text="{Binding HospitalProfile.Name}" Margin="0,0,0,8" />
-          <TextBlock Text="Code:" FontWeight="SemiBold" />
-          <TextBlock Text="{Binding HospitalProfile.Code}" Margin="0,0,0,8" />
-          <TextBlock Text="Description:" FontWeight="SemiBold" />
-          <TextBlock Text="{Binding HospitalProfile.Description}" TextWrapping="Wrap" />
-        </StackPanel>
-      </Border>
+                    <controls:KpiCard Title="Clinical Services"
+                                      Value="{Binding TotalClinicalServicesCount, StringFormat=\{0\} Services, FallbackValue='1,250 Services'}"
+                                      Subtext="Billable tariff catalog"
+                                      Icon="👨‍⚕️"
+                                      Margin="0,0,10,0" />
 
-      <!-- Departments List -->
-      <DataGrid Grid.Column="1"
-                Margin="12,0,0,0"
-                ItemsSource="{Binding Departments}"
-                AutoGenerateColumns="False"
-                IsReadOnly="True"
-                GridLinesVisibility="Horizontal"
-                HeadersVisibility="Column">
-        <DataGrid.Columns>
-          <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="140" />
-          <DataGridTextColumn Header="Department Name" Binding="{Binding Name}" Width="220" />
-          <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" />
-          <DataGridCheckBoxColumn Header="Active" Binding="{Binding IsActive}" Width="80" />
-        </DataGrid.Columns>
-      </DataGrid>
+                    <controls:KpiCard Title="Master Records"
+                                      Value="{Binding TotalMasterRecordsCount, StringFormat=\{0\} Records, FallbackValue='4,820 Records'}"
+                                      Subtext="System lookup entities"
+                                      Icon="📋"
+                                      Margin="0,0,10,0" />
+
+                    <controls:KpiCard Title="Configuration Items"
+                                      Value="{Binding ConfigurationItemsCount, StringFormat=\{0\} Settings, FallbackValue='86 Settings'}"
+                                      Subtext="Hospital ERP policies"
+                                      Icon="⚙"
+                                      Margin="0,0,10,0" />
+
+                    <controls:KpiCard Title="Active Modules"
+                                      Value="{Binding ActiveModulesCount, StringFormat=\{0\} Workstations, FallbackValue='12 Workstations'}"
+                                      Subtext="100% System operational"
+                                      Icon="📈" />
+                </UniformGrid>
+
+                <!-- SECTION 2: THREE-COLUMN MASTER DATA WORKSTATION LAYOUT -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <!-- Organization Hierarchy Sidebar (20% Width) -->
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="16" />
+                        <!-- Master Data Catalog DataGrid (55% Width) -->
+                        <ColumnDefinition Width="2.8*" />
+                        <ColumnDefinition Width="16" />
+                        <!-- Profile, Wards & Capacity Workspace (25% Width) -->
+                        <ColumnDefinition Width="1.2*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left Column: Organization Hierarchy Sidebar -->
+                    <Border Grid.Column="0" Style="{StaticResource ElevatedCardStyle}" Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="Organization Hierarchy" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,12" />
+
+                            <ItemsControl ItemsSource="{Binding OrganizationTree}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="{StaticResource BrushBorderLight}" BorderThickness="0,0,0,1" Padding="0,10" Margin="0,0,0,4">
+                                            <DockPanel LastChildFill="True">
+                                                <Border DockPanel.Dock="Right" Background="{StaticResource BrushCanvasBg}" CornerRadius="{StaticResource RadiusSmall}" Padding="6,2">
+                                                    <TextBlock Text="{Binding SubUnitCount, StringFormat=\{0\} Units}" FontWeight="Bold" Foreground="{StaticResource BrushPrimary}" FontSize="11" />
+                                                </Border>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Icon}" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                                    <StackPanel VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Name}" Style="{StaticResource LabelStyle}" Foreground="{StaticResource BrushTextPrimary}" />
+                                                        <TextBlock Text="{Binding Category}" Style="{StaticResource CaptionStyle}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Center Column: Master Data Catalog DataGrid -->
+                    <StackPanel Grid.Column="2">
+                        <!-- Search & Filter Bar -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="140" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox Grid.Column="0"
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     Text="{Binding SearchFilter, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="Search master catalog" />
+
+                            <Button Grid.Column="2"
+                                    Content="🔍 Search Catalog"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Command="{Binding LoadDashboardCommand}"
+                                    AutomationProperties.Name="Search master catalog button"
+                                    Height="36" />
+                        </Grid>
+
+                        <Border Style="{StaticResource ElevatedCardStyle}" Padding="0">
+                            <DataGrid ItemsSource="{Binding CatalogItems}"
+                                      SelectedItem="{Binding SelectedCatalogItem}"
+                                      Style="{StaticResource ModernDataGridStyle}"
+                                      Height="440"
+                                      EnableRowVirtualization="True"
+                                      EnableColumnVirtualization="True"
+                                      AutomationProperties.Name="Master Data Catalog DataGrid">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="Entity Code" Width="120">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{StaticResource BrushCanvasBg}" CornerRadius="{StaticResource RadiusSmall}" Padding="6,2" HorizontalAlignment="Left">
+                                                    <TextBlock Text="{Binding Code}" FontWeight="SemiBold" Foreground="{StaticResource BrushPrimary}" FontSize="11" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTextColumn Header="Entity Name" Binding="{Binding Name}" Width="*" />
+                                    <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="140" />
+                                    <DataGridTextColumn Header="Parent Unit" Binding="{Binding ParentUnit}" Width="140" />
+                                    <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="180" />
+                                    <DataGridTextColumn Header="Modified Date" Binding="{Binding ModifiedDateText}" Width="110" />
+
+                                    <DataGridTemplateColumn Header="Status" Width="100">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <controls:StatusBadge Text="{Binding Status}" StatusType="{Binding Status}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Right Column: Hospital Profile & Ward Workspace -->
+                    <StackPanel Grid.Column="4">
+                        <!-- WARD & BED CAPACITY CARD -->
+                        <Border Background="{StaticResource BrushInfoBg}" BorderBrush="{StaticResource BrushInfoBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Padding="14" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="🔵 INPATIENT WARD &amp; BED CAPACITY" FontWeight="Bold" Foreground="{StaticResource BrushInfoForeground}" FontSize="12" Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding WardCapacityText, FallbackValue='🔵 WARD CAPACITY: ICU (30/32 - 93.8%) | General Ward (110/120 - 91.7%) | Private Ward (45/50 - 90.0%) | OT (6/8 Active).'}" Style="{StaticResource CaptionStyle}" Foreground="{StaticResource BrushTextPrimary}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- SYSTEM CATALOG NOTICE CARD -->
+                        <Border Background="{StaticResource BrushWarningBg}" BorderBrush="{StaticResource BrushWarningBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Padding="14" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="⚠️ SYSTEM CATALOG &amp; TARIFF NOTICE" FontWeight="Bold" Foreground="{StaticResource BrushWarningForeground}" FontSize="12" Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding MasterNoticeText, FallbackValue='⚠️ SYSTEM CATALOG NOTICE: 4 Service Tariff items pending annual price indexation review. 1 Inactive department archived.'}" Style="{StaticResource CaptionStyle}" Foreground="{StaticResource BrushTextPrimary}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- HOSPITAL PROFILE CARD -->
+                        <Border Style="{StaticResource ElevatedCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Hospital Facility Profile" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,10" />
+
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="Hospital Name:" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding FacilityName, FallbackValue='Grand Health Enterprise Hospital'}" FontWeight="Bold" Foreground="{StaticResource BrushPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="Registration #:" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding RegistrationNumber, FallbackValue='#HOSP-REG-2026-9901'}" Style="{StaticResource LabelStyle}" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="NABH Accreditation:" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding AccreditationStatus, FallbackValue='NABH Accredited Tertiary Care Center ✓'}" FontWeight="Bold" Foreground="{StaticResource BrushSuccessForeground}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="Tax / GST ID:" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding TaxGstId, FallbackValue='GSTIN-33AABCT8812'}" Style="{StaticResource LabelStyle}" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="Address:" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding FacilityAddress, FallbackValue='100 Healthcare Boulevard'}" Style="{StaticResource CaptionStyle}" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="Phone &amp; Email:" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding FacilityPhone, FallbackValue='+1 (800) 555-HEALTH'}" Style="{StaticResource CaptionStyle}" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,12">
+                                    <TextBlock Text="TimeZone &amp; Currency:" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding TimeZoneCurrency, FallbackValue='UTC-05:00 Eastern | USD ($)'}" Style="{StaticResource LabelStyle}" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Border Background="{StaticResource BrushSuccessBg}" CornerRadius="{StaticResource RadiusSmall}" Padding="10,6">
+                                    <TextBlock Text="{Binding AdminStatusText, FallbackValue='Hospital Master Data Foundation &amp; Organization Hierarchy Active ✓'}" FontWeight="SemiBold" Foreground="{StaticResource BrushSuccessForeground}" FontSize="11" HorizontalAlignment="Center" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- SECTION 4: LIVE OPERATIONAL ADMINISTRATION FOOTER BAR -->
+        <Border Grid.Row="2" Background="{StaticResource BrushSurfaceWhite}" BorderBrush="{StaticResource BrushBorderLight}" BorderThickness="0,1,0,0" Padding="24,12">
+            <UniformGrid Columns="3">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="🏛️ Master Data Integrity Index: " Style="{StaticResource CaptionStyle}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding DataIntegrityIndex, StringFormat=\{0:N1\}%}" FontWeight="Bold" Foreground="{StaticResource BrushSuccessForeground}" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="🛡️ Service Tariff Accuracy: " Style="{StaticResource CaptionStyle}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding TariffAccuracyPercent, StringFormat=\{0:N1\}%}" FontWeight="Bold" Foreground="{StaticResource BrushSuccessForeground}" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="🛏️ Inpatient Bed Occupancy: " Style="{StaticResource CaptionStyle}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding BedOccupancyRate, StringFormat=\{0:N1\}%}" FontWeight="Bold" Foreground="{StaticResource BrushPrimary}" VerticalAlignment="Center" />
+                </StackPanel>
+            </UniformGrid>
+        </Border>
     </Grid>
-  </Grid>
 </UserControl>

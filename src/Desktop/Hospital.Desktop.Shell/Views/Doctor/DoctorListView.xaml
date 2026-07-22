@@ -1,52 +1,325 @@
 <UserControl x:Class="Hospital.Desktop.Shell.Views.Doctor.DoctorListView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             Background="{DynamicResource Hospital.Brush.Background}"
-             FontFamily="{DynamicResource Hospital.Font.Primary}">
+             xmlns:controls="clr-namespace:Hospital.Desktop.Shell.Controls">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Hospital.Desktop.Shell;component/Styles/DesignSystem.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
 
-  <Grid Margin="24">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="*" />
-    </Grid.RowDefinitions>
+    <Grid Background="{StaticResource BrushCanvasBg}">
+        <Grid.ColumnDefinitions>
+            <!-- Main Workstation Area -->
+            <ColumnDefinition Width="*" />
+            <!-- Persistent Provider Profile & Credentialing Drawer -->
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
 
-    <!-- Header -->
-    <StackPanel Grid.Row="0" Margin="0,0,0,16">
-      <TextBlock Style="{DynamicResource Hospital.Heading}" Text="Doctor Management System" />
-      <TextBlock Style="{DynamicResource Hospital.SubHeading}"
-                 Text="Medical practice profiles, council registration credentials, clinical privileges, consultation fees, and availability." />
-    </StackPanel>
+        <!-- Main Provider Workstation Surface -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <!-- Workspace Header -->
+                <RowDefinition Height="Auto" />
+                <!-- Scrollable Content Surface -->
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-    <!-- Search Toolbar -->
-    <DockPanel Grid.Row="1" Margin="0,0,0,16">
-      <Button Content="Search Doctors"
-              Style="{DynamicResource Hospital.Button.Primary}"
-              Command="{Binding SearchCommand}"
-              DockPanel.Dock="Right"
-              Width="140" />
-      <TextBox Style="{DynamicResource Hospital.Input}"
-               Text="{Binding SearchFilter, UpdateSourceTrigger=PropertyChanged}"
-               Width="320"
-               HorizontalAlignment="Left"
-               AutomationProperties.Name="Search doctor directory" />
-    </DockPanel>
+            <!-- Standardized Workspace Header -->
+            <controls:WorkspaceHeader Grid.Row="0"
+                                      Icon="👨‍⚕️"
+                                      Title="Provider Management"
+                                      Subtitle="Physicians, visiting consultants, specialists, medical council credentials, consultation fees, and active duty shift rosters.">
+                <controls:WorkspaceHeader.ActionContent>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="📥 Export Directory"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding ExportDirectoryCommand}"
+                                Margin="0,0,8,0" />
+                        <Button Content="🔄 Refresh"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding SearchCommand}"
+                                Margin="0,0,10,0" />
+                        <Button Content="➕ Add New Provider"
+                                Style="{StaticResource PrimaryButtonStyle}" />
+                    </StackPanel>
+                </controls:WorkspaceHeader.ActionContent>
+            </controls:WorkspaceHeader>
 
-    <!-- Doctor Grid -->
-    <DataGrid Grid.Row="2"
-              ItemsSource="{Binding Doctors}"
-              SelectedItem="{Binding SelectedDoctor}"
-              AutoGenerateColumns="False"
-              IsReadOnly="True"
-              GridLinesVisibility="Horizontal"
-              HeadersVisibility="Column">
-      <DataGrid.Columns>
-        <DataGridTextColumn Header="Doctor Code" Binding="{Binding DoctorCode}" Width="120" />
-        <DataGridTextColumn Header="Medical Council Reg #" Binding="{Binding MedicalCouncilRegistrationNumber}" Width="180" />
-        <DataGridTextColumn Header="Licensing Board" Binding="{Binding LicensingBoard}" Width="180" />
-        <DataGridTextColumn Header="OPD Fee" Binding="{Binding OpdConsultationFee, StringFormat=\{0:C\}}" Width="120" />
-        <DataGridTextColumn Header="Credential Status" Binding="{Binding CredentialStatus}" Width="140" />
-      </DataGrid.Columns>
-    </DataGrid>
-  </Grid>
+            <!-- Workstation Scroll Surface -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24">
+                <StackPanel>
+                    
+                    <!-- SECTION 1: 4 EXECUTIVE PROVIDER KPI CARDS -->
+                    <UniformGrid Columns="4" Margin="0,0,0,20">
+                        <controls:KpiCard Title="Total Providers"
+                                          Value="{Binding TotalProvidersCount, StringFormat=\{0:N0\}, FallbackValue='42'}"
+                                          Subtext="Active Clinical Staff"
+                                          Icon="👨‍⚕️"
+                                          Margin="0,0,16,0" />
+
+                        <controls:KpiCard Title="Available Today"
+                                          Value="{Binding AvailableTodayCount, StringFormat=\{0:N0\}, FallbackValue='31'}"
+                                          Subtext="73.8% on active shift"
+                                          Icon="🟢"
+                                          Margin="0,0,16,0" />
+
+                        <controls:KpiCard Title="On Leave"
+                                          Value="{Binding OnLeaveCount, StringFormat=\{0:N0\}, FallbackValue='4'}"
+                                          Subtext="Scheduled Absence"
+                                          Icon="📅"
+                                          Margin="0,0,16,0" />
+
+                        <controls:KpiCard Title="Average Fee"
+                                          Value="{Binding AverageConsultationFee, StringFormat=$\{0:N0\}, FallbackValue='$750'}"
+                                          Subtext="OPD Rate Index"
+                                          Icon="💰" />
+                    </UniformGrid>
+
+                    <!-- SECTION 2: MULTI-CRITERIA SEARCH TOOLBAR -->
+                    <Border Style="{StaticResource ElevatedCardStyle}" Margin="0,0,0,20" Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="Search Clinical Provider Directory" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,12" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="1.4*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="1.4*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="130" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="110" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Name / Code Search -->
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="PROVIDER NAME / REG #" Style="{StaticResource CaptionStyle}" Margin="0,0,0,4" />
+                                    <TextBox Style="{StaticResource ModernTextBoxStyle}"
+                                             Text="{Binding SearchFilter, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.Name="Search provider directory" />
+                                </StackPanel>
+
+                                <!-- Specialty Filter -->
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="SPECIALTY" Style="{StaticResource CaptionStyle}" Margin="0,0,0,4" />
+                                    <ComboBox SelectedValue="{Binding SelectedSpecialty, Mode=TwoWay}" Height="36">
+                                        <ComboBoxItem Content="ALL SPECIALTIES" IsSelected="True" />
+                                        <ComboBoxItem Content="Cardiology" />
+                                        <ComboBoxItem Content="Orthopedics" />
+                                        <ComboBoxItem Content="Pediatrics" />
+                                        <ComboBoxItem Content="Neurology" />
+                                        <ComboBoxItem Content="General Surgery" />
+                                        <ComboBoxItem Content="Radiology" />
+                                        <ComboBoxItem Content="Physiotherapy" />
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <!-- Department Filter -->
+                                <StackPanel Grid.Column="4">
+                                    <TextBlock Text="DEPARTMENT" Style="{StaticResource CaptionStyle}" Margin="0,0,0,4" />
+                                    <ComboBox SelectedValue="{Binding SelectedDepartment, Mode=TwoWay}" Height="36">
+                                        <ComboBoxItem Content="ALL DEPARTMENTS" IsSelected="True" />
+                                        <ComboBoxItem Content="Outpatient OPD" />
+                                        <ComboBoxItem Content="Inpatient IPD" />
+                                        <ComboBoxItem Content="Emergency ICU" />
+                                        <ComboBoxItem Content="Diagnostics" />
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <!-- Availability Filter -->
+                                <StackPanel Grid.Column="6">
+                                    <TextBlock Text="AVAILABILITY" Style="{StaticResource CaptionStyle}" Margin="0,0,0,4" />
+                                    <ComboBox SelectedValue="{Binding SelectedAvailability, Mode=TwoWay}" Height="36">
+                                        <ComboBoxItem Content="ALL STATUSES" IsSelected="True" />
+                                        <ComboBoxItem Content="Available" />
+                                        <ComboBoxItem Content="In Consultation" />
+                                        <ComboBoxItem Content="On Leave" />
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <!-- Search Action Button -->
+                                <Button Grid.Column="8"
+                                        Content="🔍 Search"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Command="{Binding SearchCommand}"
+                                        VerticalAlignment="Bottom" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- SECTION 3: PROVIDER DIRECTORY DATAGRID -->
+                    <Border Style="{StaticResource ElevatedCardStyle}" Padding="0">
+                        <DataGrid ItemsSource="{Binding Doctors}"
+                                  SelectedItem="{Binding SelectedDoctor}"
+                                  Style="{StaticResource ModernDataGridStyle}">
+                            <DataGrid.Columns>
+                                <!-- Provider Badge & Name Column -->
+                                <DataGridTemplateColumn Header="Doctor Code &amp; Name" Width="200">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource BrushPrimaryLight}" Margin="0,0,8,0">
+                                                    <TextBlock Text="👨‍⚕️" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Border>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding DoctorCode}" FontWeight="Bold" Foreground="{StaticResource BrushPrimary}" FontSize="12" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTextColumn Header="Medical Council Reg #" Binding="{Binding MedicalCouncilRegistrationNumber}" Width="170" />
+                                <DataGridTextColumn Header="Licensing Board" Binding="{Binding LicensingBoard}" Width="170" />
+
+                                <!-- OPD Fee Column -->
+                                <DataGridTextColumn Header="OPD Fee" Binding="{Binding OpdConsultationFee, StringFormat=$\{0:N2\}}" Width="120" />
+
+                                <!-- Credential Status Badge Column -->
+                                <DataGridTemplateColumn Header="Availability &amp; Status" Width="160">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <controls:StatusBadge Text="{Binding CredentialStatus}" StatusType="{Binding CredentialStatus}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <!-- Actions Column -->
+                                <DataGridTemplateColumn Header="Actions" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Content="📅 Book"
+                                                        Style="{StaticResource PrimaryButtonStyle}"
+                                                        Height="26"
+                                                        Padding="10,2"
+                                                        FontSize="11"
+                                                        Margin="0,0,6,0"
+                                                        Command="{Binding DataContext.BookAppointmentCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- SECTION 4: PERSISTENT SLIDE-OVER PROVIDER PROFILE & CREDENTIALING DRAWER -->
+        <Border Grid.Column="1"
+                Width="460"
+                Background="{StaticResource BrushSurfaceWhite}"
+                BorderBrush="{StaticResource BrushBorderLight}"
+                BorderThickness="1,0,0,0"
+                Visibility="{Binding IsProfileDrawerOpen, Converter={StaticResource BoolToVisibility}}">
+            <Grid Margin="24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Drawer Header -->
+                <DockPanel Grid.Row="0" LastChildFill="True" Margin="0,0,0,20">
+                    <Button Content="✖"
+                            Style="{StaticResource GhostButtonStyle}"
+                            Command="{Binding CloseDrawerCommand}"
+                            Width="32" Height="32"
+                            DockPanel.Dock="Right" />
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="48" Height="48" CornerRadius="24" Background="{StaticResource BrushPrimaryLight}" Margin="0,0,12,0">
+                            <TextBlock Text="👨‍⚕️" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding SelectedDoctor.DoctorCode, FallbackValue='Physician Profile'}" Style="{StaticResource SectionTitleStyle}" Margin="0" />
+                            <TextBlock Text="Medical Specialist | ★★★★☆ 4.8" Style="{StaticResource CaptionStyle}" Foreground="{StaticResource BrushPrimary}" />
+                        </StackPanel>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Scrollable Credentials & Schedule Details -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Credentials & Medical Council Card -->
+                        <Border Style="{StaticResource ElevatedCardStyle}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Medical Council Credentials" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,12" />
+
+                                <Grid Margin="0,0,0,8">
+                                    <TextBlock Text="Registration Number:" Style="{StaticResource LabelStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding SelectedDoctor.MedicalCouncilRegistrationNumber, FallbackValue='REG-2026-042'}"
+                                               FontWeight="Bold" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <TextBlock Text="Licensing Authority:" Style="{StaticResource LabelStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding SelectedDoctor.LicensingBoard, FallbackValue='State Medical Board'}"
+                                               FontWeight="SemiBold" Foreground="{StaticResource BrushTextSecondary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <TextBlock Text="Verification Status:" Style="{StaticResource LabelStyle}" HorizontalAlignment="Left" />
+                                    <controls:StatusBadge Text="{Binding SelectedDoctor.CredentialStatus, FallbackValue='Verified'}" StatusType="Active" HorizontalAlignment="Right" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Duty Shift & Availability Schedule Card -->
+                        <Border Style="{StaticResource ElevatedCardStyle}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Duty Shift &amp; Availability" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,12" />
+
+                                <Grid Margin="0,0,0,8">
+                                    <TextBlock Text="Current Status:" Style="{StaticResource LabelStyle}" HorizontalAlignment="Left" />
+                                    <controls:StatusBadge Text="Available on Duty" StatusType="Active" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <TextBlock Text="OPD Schedule:" Style="{StaticResource LabelStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="Mon – Fri (09:00 – 13:00)" FontWeight="Medium" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <TextBlock Text="Rounds Shift:" Style="{StaticResource LabelStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="Mon – Fri (15:00 – 18:00)" FontWeight="Medium" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid>
+                                    <TextBlock Text="Assigned Room:" Style="{StaticResource LabelStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="OPD Room 104 (Block A)" FontWeight="Bold" Foreground="{StaticResource BrushPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Consultation Pricing Card -->
+                        <Border Style="{StaticResource ElevatedCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Consultation Fee Index" Style="{StaticResource CardTitleStyle}" Margin="0,0,0,12" />
+
+                                <Grid>
+                                    <TextBlock Text="OPD Consultation Rate:" Style="{StaticResource LabelStyle}" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding SelectedDoctor.OpdConsultationFee, StringFormat=$\{0:N2\}, FallbackValue='$750.00'}"
+                                               FontSize="18" FontWeight="Bold" Foreground="{StaticResource BrushSuccess}" HorizontalAlignment="Right" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Drawer Action Footer -->
+                <Border Grid.Row="2" BorderBrush="{StaticResource BrushBorderLight}" BorderThickness="0,1,0,0" Padding="0,16,0,0" Margin="0,16,0,0">
+                    <Button Content="📅 Book Appointment with Provider"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding BookAppointmentCommand}"
+                            Height="40" />
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
 </UserControl>

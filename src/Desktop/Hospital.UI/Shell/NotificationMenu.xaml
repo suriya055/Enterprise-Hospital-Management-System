@@ -1,0 +1,83 @@
+<UserControl x:Class="Hospital.UI.Shell.NotificationMenu"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Name="NotificationRoot">
+    <UserControl.Resources>
+        <ContextMenu x:Key="NotificationContextMenu" Placement="Bottom" HorizontalOffset="-140" VerticalOffset="4">
+            <MenuItem Header="🔔  System Notifications &amp; Alerts" IsEnabled="False" FontWeight="Bold" FontSize="12" />
+            <Separator />
+            <MenuItem Header="⚠️  Critical Alerts (2)" FontWeight="SemiBold" Foreground="{StaticResource BrushCriticalForeground}" FontSize="12">
+                <MenuItem Header="[09:15 AM] ICU Bed #4 Blood Pressure Drop" FontSize="11" />
+                <MenuItem Header="[10:30 AM] STAT Lab Test Result Ready (#LAB-8912)" FontSize="11" />
+            </MenuItem>
+            <MenuItem Header="🩺  Clinical Notifications (1)" FontSize="12">
+                <MenuItem Header="[11:00 AM] New OPD Patient Consult Waiting" FontSize="11" />
+            </MenuItem>
+            <MenuItem Header="🧪  Laboratory &amp; Diagnostics" FontSize="12">
+                <MenuItem Header="No pending lab alerts" IsEnabled="False" FontSize="11" />
+            </MenuItem>
+            <MenuItem Header="💊  Pharmacy &amp; Inventory (2)" FontSize="12">
+                <MenuItem Header="[08:45 AM] Amoxicillin Stock Low (Reorder Flagged)" FontSize="11" />
+            </MenuItem>
+            <Separator />
+            <MenuItem Header="📋  View All System Notifications" FontSize="12" FontWeight="SemiBold" />
+        </ContextMenu>
+    </UserControl.Resources>
+
+    <Button ContextMenu="{StaticResource NotificationContextMenu}"
+            Click="OnNotificationButtonClick"
+            Width="34"
+            Height="34"
+            Padding="0"
+            BorderThickness="0"
+            Background="Transparent"
+            ToolTip="Notifications &amp; Clinical Alerts"
+            AutomationProperties.Name="System notifications button"
+            Cursor="Hand">
+        <Button.Template>
+            <ControlTemplate TargetType="Button">
+                <Border x:Name="btnBorder"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{StaticResource RadiusMedium}">
+                    <Grid>
+                        <TextBlock Text="🔔"
+                                   FontSize="15"
+                                   Foreground="{StaticResource BrushTextOnPrimary}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+
+                        <!-- Badge Overlay Count -->
+                        <Border x:Name="BadgeBorder"
+                                Background="{StaticResource BrushCritical}"
+                                CornerRadius="7"
+                                Height="14"
+                                MinWidth="14"
+                                Padding="4,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Margin="0,2,2,0"
+                                Visibility="Visible">
+                            <TextBlock Text="{Binding BadgeCount, ElementName=NotificationRoot}"
+                                       Foreground="#FFFFFF"
+                                       FontSize="9"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="btnBorder" Property="Background" Value="#315D82" />
+                    </Trigger>
+                    <DataTrigger Binding="{Binding BadgeCount, ElementName=NotificationRoot}" Value="0">
+                        <Setter TargetName="BadgeBorder" Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding BadgeCount, ElementName=NotificationRoot}" Value="">
+                        <Setter TargetName="BadgeBorder" Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Button.Template>
+    </Button>
+</UserControl>

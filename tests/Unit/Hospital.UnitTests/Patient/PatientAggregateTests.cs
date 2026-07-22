@@ -7,7 +7,7 @@ namespace Hospital.UnitTests.Patient;
 public class PatientAggregateTests
 {
     [Fact]
-    public void CreatePatient_InitializesWithDraftStatusMRNAndTimelineEvents()
+    public void CreatePatient_InitializesWithRegisteredStatusMRNAndTimelineEvents()
     {
         // Arrange & Act
         var p = new Domain.Patient.Patient(
@@ -17,20 +17,23 @@ public class PatientAggregateTests
             middleName: "Thomas",
             gender: "MALE",
             dateOfBirth: DateTimeOffset.UtcNow.AddYears(-38),
+            nationalId: "NAT-12345",
             phone: "+1-555-0099",
             email: "bruce.wayne@patient.org");
 
         // Assert
         Assert.Equal("MRN-2026-000100", p.Mrn);
         Assert.Equal("Bruce Thomas Wayne", p.FullName);
-        Assert.Equal(PatientStatus.Draft, p.Status);
-        Assert.Single(p.Identifiers);
+        Assert.Equal(PatientStatus.Registered, p.Status);
+        Assert.Equal(2, p.Identifiers.Count); // MRN & NATIONAL_ID
         Assert.Equal("MRN", p.Identifiers.First().IdentifierType);
-        Assert.Equal(2, p.TimelineEvents.Count);
+        Assert.NotNull(p.ClinicalProfile);
+        Assert.Equal(3, p.TimelineEvents.Count); // MRN_ADDED, NATIONAL_ID_ADDED, PATIENT_REGISTERED
+        Assert.Equal(PatientTimelineCategory.PatientRegistered, p.TimelineEvents.Last().Category);
     }
 
     [Fact]
-    public void TransitionStatus_ValidTransition_UpdatesStatusAndAddsTimelineEvent()
+    public void UpdateDemographics_UpdatesPropertiesAndAddsTimelineEvent()
     {
         // Arrange
         var p = new Domain.Patient.Patient(
@@ -43,17 +46,35 @@ public class PatientAggregateTests
             phone: "+1-555-0088",
             email: "clark.kent@patient.org");
 
+        int initialEvents = p.TimelineEvents.Count;
+
         // Act
-        p.TransitionStatus(PatientStatus.Registered, "Completed desk registration", "REGISTRAR");
+        p.UpdateDemographics(
+            firstName: "Clark",
+            lastName: "Kent",
+            middleName: "Joseph",
+            gender: "MALE",
+            dateOfBirth: DateTimeOffset.UtcNow.AddYears(-35),
+            phone: "+1-555-9999",
+            email: "clark.kent@dailyplanet.com",
+            streetAddress: "344 Clinton St",
+            city: "Metropolis",
+            postalCode: "10001",
+            isConfidential: true,
+            updatedBy: "ADMIN",
+            reason: "Address and email change");
 
         // Assert
-        Assert.Equal(PatientStatus.Registered, p.Status);
-        Assert.Equal(3, p.TimelineEvents.Count);
-        Assert.Equal("STATUS_CHANGED", p.TimelineEvents.Last().EventCode);
+        Assert.Equal("Clark Joseph Kent", p.FullName);
+        Assert.Equal("+1-555-9999", p.Phone);
+        Assert.Equal("clark.kent@dailyplanet.com", p.Email);
+        Assert.True(p.IsConfidential);
+        Assert.Equal(initialEvents + 1, p.TimelineEvents.Count);
+        Assert.Equal(PatientTimelineCategory.PatientUpdated, p.TimelineEvents.Last().Category);
     }
 
     [Fact]
-    public void TransitionStatus_InvalidTransition_ThrowsInvalidOperationException()
+    public void AddEmergencyContact_And_InsurancePolicy_PopulatesCollections()
     {
         // Arrange
         var p = new Domain.Patient.Patient(
@@ -66,14 +87,22 @@ public class PatientAggregateTests
             phone: "+1-555-0077",
             email: "diana.prince@patient.org");
 
-        // Act & Assert (Deceased status cannot transition to Active)
-        p.TransitionStatus(PatientStatus.Registered);
-        p.TransitionStatus(PatientStatus.Deceased);
-        Assert.Throws<InvalidOperationException>(() => p.TransitionStatus(PatientStatus.Active));
+        // Act
+        p.AddEmergencyContact("Hippolyta", "MOTHER", "+1-555-0001", priority: 1, isNextOfKin: true);
+        p.AddInsurancePolicy("BlueCross", "POL-999", "GRP-123", 80.0m, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddYears(1));
+
+        // Assert
+        Assert.Single(p.EmergencyContacts);
+        Assert.Equal("Hippolyta", p.EmergencyContacts.First().Name);
+        Assert.True(p.EmergencyContacts.First().IsNextOfKin);
+
+        Assert.Single(p.InsurancePolicies);
+        Assert.Equal("BlueCross", p.InsurancePolicies.First().ProviderName);
+        Assert.Equal("POL-999", p.InsurancePolicies.First().PolicyNumber);
     }
 
     [Fact]
-    public void AddConsent_CreatesConsentAndVersion()
+    public void TransitionStatus_ValidTransition_UpdatesStatusAndAddsTimelineEvent()
     {
         // Arrange
         var p = new Domain.Patient.Patient(
@@ -86,18 +115,19 @@ public class PatientAggregateTests
             phone: "+1-555-0066",
             email: "barry.allen@patient.org");
 
+        int initialEvents = p.TimelineEvents.Count;
+
         // Act
-        p.AddConsent("GENERAL_TREATMENT", isGranted: true, grantedBy: "PATIENT", notes: "Initial consent");
+        p.TransitionStatus(PatientStatus.Active, "Activated upon check-in", "RECEPTIONSIT");
 
         // Assert
-        Assert.Single(p.Consents);
-        PatientConsent consent = p.Consents.First();
-        Assert.True(consent.IsGranted);
-        Assert.Single(consent.Versions);
+        Assert.Equal(PatientStatus.Active, p.Status);
+        Assert.Equal(initialEvents + 1, p.TimelineEvents.Count);
+        Assert.Equal(PatientTimelineCategory.StatusChanged, p.TimelineEvents.Last().Category);
     }
 
     [Fact]
-    public void MarkAsMerged_SetsMergedStatusAndTargetId()
+    public void TransitionStatus_InvalidTransition_ThrowsInvalidOperationException()
     {
         // Arrange
         var p = new Domain.Patient.Patient(
@@ -109,15 +139,60 @@ public class PatientAggregateTests
             dateOfBirth: DateTimeOffset.UtcNow.AddYears(-34),
             phone: "+1-555-0055",
             email: "arthur.curry@patient.org");
+
+        p.TransitionStatus(PatientStatus.Deceased);
+
+        // Act & Assert (Deceased status cannot transition to Active)
+        Assert.Throws<InvalidOperationException>(() => p.TransitionStatus(PatientStatus.Active));
+    }
+
+    [Fact]
+    public void AddConsent_CreatesConsentAndVersion()
+    {
+        // Arrange
+        var p = new Domain.Patient.Patient(
+            mrn: "MRN-2026-000105",
+            firstName: "Hal",
+            lastName: "Jordan",
+            middleName: null,
+            gender: "MALE",
+            dateOfBirth: DateTimeOffset.UtcNow.AddYears(-36),
+            phone: "+1-555-0044",
+            email: "hal.jordan@patient.org");
+
+        // Act
+        p.AddConsent("GENERAL_TREATMENT", isGranted: true, grantedBy: "PATIENT", notes: "Initial consent");
+
+        // Assert
+        Assert.Single(p.Consents);
+        PatientConsent consent = p.Consents.First();
+        Assert.True(consent.IsGranted);
+        Assert.Single(consent.Versions);
+        Assert.Equal(1, consent.Versions.First().VersionNumber);
+    }
+
+    [Fact]
+    public void MarkAsMerged_SetsMergedStatusAndTargetId()
+    {
+        // Arrange
+        var p = new Domain.Patient.Patient(
+            mrn: "MRN-2026-000106",
+            firstName: "Victor",
+            lastName: "Stone",
+            middleName: null,
+            gender: "MALE",
+            dateOfBirth: DateTimeOffset.UtcNow.AddYears(-25),
+            phone: "+1-555-0033",
+            email: "victor.stone@patient.org");
         Guid targetPatientId = Guid.NewGuid();
 
         // Act
-        p.TransitionStatus(PatientStatus.Registered);
-        p.MarkAsMerged(targetPatientId, "SUPERVISOR");
+        p.MarkAsMerged(targetPatientId, "SUPERVISOR", "Duplicate record found during MPI audit");
 
         // Assert
         Assert.True(p.IsMerged);
         Assert.Equal(PatientStatus.Merged, p.Status);
         Assert.Equal(targetPatientId, p.MergedIntoPatientId);
+        Assert.Equal(PatientTimelineCategory.Merged, p.TimelineEvents.Last().Category);
     }
 }

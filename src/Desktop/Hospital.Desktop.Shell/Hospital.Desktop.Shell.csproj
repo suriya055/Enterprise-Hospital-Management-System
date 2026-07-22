@@ -7,5 +7,6 @@
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <ProjectReference Include="..\Hospital.Desktop.Shared\Hospital.Desktop.Shared.csproj" />
     <ProjectReference Include="..\Hospital.Desktop.Infrastructure\Hospital.Desktop.Infrastructure.csproj" />
+    <ProjectReference Include="..\Hospital.UI\Hospital.UI.csproj" />
   </ItemGroup>
 </Project>

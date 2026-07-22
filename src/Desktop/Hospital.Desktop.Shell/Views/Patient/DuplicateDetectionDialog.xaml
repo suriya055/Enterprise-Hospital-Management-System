@@ -1,0 +1,85 @@
+<Window x:Class="Hospital.Desktop.Shell.Views.Patient.DuplicateDetectionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Hospital.Desktop.Shell.Controls"
+        Title="Master Patient Index - Potential Duplicate Records Detected"
+        Height="540"
+        Width="800"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BrushCanvasBg}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header Warning Box -->
+        <Border Grid.Row="0"
+                Background="{StaticResource BrushWarningBg}"
+                BorderBrush="{StaticResource BrushWarning}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource RadiusMedium}"
+                Padding="16"
+                Margin="0,0,0,16">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <TextBlock Text="⚠️ " FontSize="16" VerticalAlignment="Center" />
+                    <TextBlock Text="Potential Duplicate Patient Records Found in MPI"
+                               Style="{StaticResource SectionTitleStyle}"
+                               Foreground="{StaticResource BrushWarning}" />
+                </StackPanel>
+                <TextBlock Text="The automated Master Patient Index identity engine detected existing records matching National ID, Date of Birth, Phone Number, or Full Name. Please review candidate records before creating a duplicate MRN."
+                           Style="{StaticResource CaptionStyle}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="1"
+                   Text="MATCHING MPI CANDIDATE RECORDS:"
+                   Style="{StaticResource LabelStyle}"
+                   Margin="0,0,0,8" />
+
+        <!-- Candidates DataGrid -->
+        <Border Grid.Row="2" Style="{StaticResource ElevatedCardStyle}" Padding="0">
+            <DataGrid ItemsSource="{Binding Matches}"
+                      SelectedItem="{Binding SelectedCandidate}"
+                      Style="{StaticResource ModernDataGridStyle}">
+                <DataGrid.Columns>
+                    <!-- Confidence Level Badge -->
+                    <DataGridTemplateColumn Header="Confidence" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <controls:StatusBadge Text="{Binding ConfidenceLevel}" StatusType="{Binding ConfidenceLevel}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="MRN" Binding="{Binding CandidateMrn}" Width="140" />
+                    <DataGridTextColumn Header="Full Name" Binding="{Binding CandidateFullName}" Width="180" />
+                    <DataGridTextColumn Header="Date of Birth" Binding="{Binding DateOfBirth, StringFormat=\{0:yyyy-MM-dd\}}" Width="110" />
+                    <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="130" />
+                    <DataGridTextColumn Header="Match Reason" Binding="{Binding MatchReason}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="3" Background="{StaticResource BrushSurfaceWhite}" BorderBrush="{StaticResource BrushBorderLight}" BorderThickness="0,1,0,0" Padding="0,16,0,0" Margin="0,16,0,0">
+            <DockPanel LastChildFill="True">
+                <Button Content="❌ Cancel &amp; Review"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding CancelCommand}"
+                        Width="160"
+                        DockPanel.Dock="Left" />
+
+                <Button Content="Proceed with Registration ►"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Command="{Binding ProceedCommand}"
+                        Width="220"
+                        DockPanel.Dock="Right" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

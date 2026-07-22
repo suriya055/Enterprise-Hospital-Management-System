@@ -1,0 +1,33 @@
+<UserControl x:Class="Hospital.UI.Layout.WorkspaceTemplate"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Name="TemplateRoot">
+    <Grid Background="{StaticResource BrushCanvasBg}">
+        <Grid.RowDefinitions>
+            <!-- 1. Header Slot -->
+            <RowDefinition Height="Auto" />
+            <!-- 2. Toolbar Slot -->
+            <RowDefinition Height="Auto" />
+            <!-- 3. Main Workstation Surface (Stretch Fill) -->
+            <RowDefinition Height="*" />
+            <!-- 4. Footer Slot -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header Content Slot -->
+        <ContentPresenter Grid.Row="0"
+                          Content="{Binding HeaderContent, ElementName=TemplateRoot}" />
+
+        <!-- Toolbar Content Slot -->
+        <ContentPresenter Grid.Row="1"
+                          Content="{Binding ToolbarContent, ElementName=TemplateRoot}" />
+
+        <!-- Main Workstation Content Surface (Stretches to 100% remaining height) -->
+        <ContentPresenter Grid.Row="2"
+                          Content="{Binding Content, ElementName=TemplateRoot}" />
+
+        <!-- Footer Content Slot -->
+        <ContentPresenter Grid.Row="3"
+                          Content="{Binding FooterContent, ElementName=TemplateRoot}" />
+    </Grid>
+</UserControl>

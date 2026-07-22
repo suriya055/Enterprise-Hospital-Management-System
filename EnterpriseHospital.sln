@@ -1,4 +1,4 @@
-Microsoft Visual Studio Solution File, Format Version 12.00
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
@@ -29,6 +29,12 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.UnitTests", "tests\Unit\Hospital.UnitTests\Hospital.UnitTests.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F013}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.IntegrationTests", "tests\Integration\Hospital.IntegrationTests\Hospital.IntegrationTests.csproj", "{0E227302-7E7E-42A2-82BC-A3B20E33F014}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{817DDA78-6CE4-4877-9005-EED9A8CEB752}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Desktop", "Desktop", "{05314616-5186-4D04-8C84-24F4775EEA2B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hospital.UI", "src\Desktop\Hospital.UI\Hospital.UI.csproj", "{9F5129A7-C464-4C4C-BF57-9D2B38F4D4FC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -92,5 +98,13 @@ Global
 		{0E227302-7E7E-42A2-82BC-A3B20E33F014}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0E227302-7E7E-42A2-82BC-A3B20E33F014}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0E227302-7E7E-42A2-82BC-A3B20E33F014}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9F5129A7-C464-4C4C-BF57-9D2B38F4D4FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F5129A7-C464-4C4C-BF57-9D2B38F4D4FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F5129A7-C464-4C4C-BF57-9D2B38F4D4FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F5129A7-C464-4C4C-BF57-9D2B38F4D4FC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{05314616-5186-4D04-8C84-24F4775EEA2B} = {817DDA78-6CE4-4877-9005-EED9A8CEB752}
+		{9F5129A7-C464-4C4C-BF57-9D2B38F4D4FC} = {05314616-5186-4D04-8C84-24F4775EEA2B}
 	EndGlobalSection
 EndGlobal

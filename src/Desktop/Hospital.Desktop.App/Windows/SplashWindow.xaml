@@ -1,0 +1,66 @@
+<Window x:Class="Hospital.Desktop.App.Windows.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Enterprise Hospital Management System"
+        Height="360"
+        Width="540"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+    <Border Background="#17344A"
+            CornerRadius="16"
+            Padding="36">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="30" Color="#000000" Opacity="0.4" ShadowDepth="10" />
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Brand Header -->
+            <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border Width="64" Height="64" CornerRadius="32" Background="#0F766E" HorizontalAlignment="Center" Margin="0,0,0,16">
+                    <TextBlock Text="🏥" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+
+                <TextBlock Text="Enterprise Hospital System"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="#FFFFFF"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,6" />
+
+                <TextBlock Text="Healthcare Information Platform"
+                           FontSize="13"
+                           Foreground="#94A3B8"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Loading & Version Footer -->
+            <StackPanel Grid.Row="1">
+                <ProgressBar IsIndeterminate="True"
+                             Height="4"
+                             Background="#274B69"
+                             Foreground="#0F766E"
+                             BorderThickness="0"
+                             Margin="0,0,0,12" />
+
+                <DockPanel LastChildFill="False">
+                    <TextBlock Text="Initializing workstation environment…"
+                               FontSize="11"
+                               Foreground="#94A3B8"
+                               DockPanel.Dock="Left" />
+                    <TextBlock Text="v2.0.0 [DEV]"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#0F766E"
+                               DockPanel.Dock="Right" />
+                </DockPanel>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,61 @@
+<UserControl x:Class="Hospital.UI.Shell.ApplicationHeader"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:shell="clr-namespace:Hospital.UI.Shell"
+              x:Name="HeaderRoot"
+              Height="56">
+    <Border Background="#17344A"
+            BorderBrush="#1FFFFFFF"
+            BorderThickness="0,0,0,1"
+            Padding="12,0,0,0">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <!-- Zone 1: Navigation Sidebar Toggle -->
+                <ColumnDefinition Width="Auto" />
+                <!-- Zone 2: Brand Area -->
+                <ColumnDefinition Width="Auto" />
+                <!-- Zone 3: Global Search (Center-Left) -->
+                <ColumnDefinition Width="*" />
+                <!-- Zone 4: Global Actions -->
+                <ColumnDefinition Width="Auto" />
+                <!-- Zone 5: Window Controls -->
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Zone 1: Navigation Sidebar Toggle (☰ Ctrl+B) -->
+            <shell:SidebarToggleButton Grid.Column="0"
+                                       Command="{Binding ToggleSidebarCommand, ElementName=HeaderRoot}"
+                                       Margin="0,0,12,0"
+                                       VerticalAlignment="Center" />
+
+            <!-- Zone 2: Brand Area (🏥 Logo + Application Name) -->
+            <shell:BrandArea Grid.Column="1"
+                             ApplicationName="{Binding ApplicationName, ElementName=HeaderRoot}"
+                             EnvironmentBadge="{Binding EnvironmentBadge, ElementName=HeaderRoot}"
+                             Margin="0,0,24,0"
+                             VerticalAlignment="Center" />
+
+            <!-- Zone 3: Global Application Search (🔍 Search patients, modules, reports... Ctrl+K) -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0">
+                <shell:GlobalSearchBox Command="{Binding GlobalSearchCommand, ElementName=HeaderRoot}" />
+            </StackPanel>
+
+            <!-- Zone 4: Global Utility Actions (🔔 Notifications | ⚙ Settings | 👤 User Menu) -->
+            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                <!-- Notifications with Badge -->
+                <shell:NotificationMenu BadgeCount="{Binding NotificationCount, ElementName=HeaderRoot, FallbackValue='5'}" Margin="0,0,8,0" />
+
+                <!-- System Settings Menu -->
+                <shell:SettingsMenu Margin="0,0,12,0" />
+
+                <!-- User Profile & Dropdown Menu -->
+                <shell:UserMenu UserName="{Binding CurrentUserName, ElementName=HeaderRoot}"
+                                UserRole="{Binding CurrentUserRole, ElementName=HeaderRoot}"
+                                LogoutCommand="{Binding LogoutCommand, ElementName=HeaderRoot}" />
+            </StackPanel>
+
+            <!-- Zone 5: Window Controls (— □ ✕) -->
+            <shell:WindowControls Grid.Column="4" VerticalAlignment="Center" />
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,47 @@
+<UserControl x:Class="Hospital.UI.Shell.UserMenu"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Name="UserMenuRoot">
+    <UserControl.Resources>
+        <ContextMenu x:Key="UserContextMenu" Placement="Bottom" HorizontalOffset="-20" VerticalOffset="4">
+            <!-- User Header Info -->
+            <MenuItem Header="{Binding UserName, ElementName=UserMenuRoot}" IsEnabled="False" FontWeight="Bold" FontSize="13" />
+            <MenuItem Header="{Binding UserRole, ElementName=UserMenuRoot}" IsEnabled="False" FontSize="11" Foreground="{StaticResource BrushTextMuted}" />
+            <Separator />
+            <MenuItem Header="👤  Profile" FontSize="12" />
+            <MenuItem Header="⚙️  Preferences" FontSize="12" />
+            <MenuItem Header="📋  Activity Log" FontSize="12" />
+            <MenuItem Header="⌨️  Keyboard Shortcuts" FontSize="12" />
+            <MenuItem Header="❓  Help" FontSize="12" />
+            <Separator />
+            <MenuItem Header="🚪  Sign Out"
+                      Command="{Binding LogoutCommand, ElementName=UserMenuRoot}"
+                      FontWeight="SemiBold"
+                      Foreground="{StaticResource BrushCriticalForeground}"
+                      FontSize="12" />
+        </ContextMenu>
+    </UserControl.Resources>
+
+    <Button ContextMenu="{StaticResource UserContextMenu}"
+            Click="OnUserButtonClick"
+            Style="{StaticResource SecondaryButtonStyle}"
+            Height="32"
+            Padding="10,4"
+            Background="{StaticResource BrushSidebarHover}"
+            BorderThickness="0"
+            Cursor="Hand"
+            ToolTip="User Profile &amp; Account Settings">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Border Width="20" Height="20" CornerRadius="10" Background="{StaticResource BrushPrimaryLight}" Margin="0,0,8,0">
+                <TextBlock Text="👤" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,6,0">
+                <TextBlock Text="{Binding UserName, ElementName=UserMenuRoot, FallbackValue='Administrator'}"
+                           Foreground="{StaticResource BrushTextOnPrimary}"
+                           FontWeight="SemiBold"
+                           FontSize="12" />
+            </StackPanel>
+            <TextBlock Text="▼" Foreground="{StaticResource BrushTextMuted}" FontSize="9" VerticalAlignment="Center" />
+        </StackPanel>
+    </Button>
+</UserControl>

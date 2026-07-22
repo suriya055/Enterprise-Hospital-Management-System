@@ -1,0 +1,400 @@
+<UserControl x:Class="Hospital.Desktop.Shell.Views.Patients.PatientListView"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:uiLayout="clr-namespace:Hospital.UI.Layout;assembly=Hospital.UI"
+              xmlns:uiDisplay="clr-namespace:Hospital.UI.DataDisplay;assembly=Hospital.UI"
+              xmlns:controls="clr-namespace:Hospital.Desktop.Shell.Controls">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Hospital.UI;component/Themes/Light.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Hospital.Desktop.Shell;component/Styles/DesignSystem.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- Master Enterprise Layout Template Host -->
+    <uiLayout:WorkspaceTemplate>
+        <!-- 1. WORKSPACE PAGE HEADER WITH PRIMARY ACTION IN HEADER -->
+        <uiLayout:WorkspaceTemplate.HeaderContent>
+            <uiLayout:WorkspaceHeader Icon="👥"
+                                      Title="Master Patient Index (MPI)"
+                                      Subtitle="Authoritative Hospital Patient Identity Registry, Master Demographics Vault &amp; Duplicate Resolution Hub."
+                                      Breadcrumb="Home > Clinical > Master Patient Index">
+                <uiLayout:WorkspaceHeader.ActionContent>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource PrimaryButtonStyle}"
+                                Command="{Binding OpenRegistrationCommand}"
+                                Height="36" Padding="16,6"
+                                AutomationProperties.Name="Register new patient button">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="➕ Register Patient " FontWeight="Bold" />
+                                <TextBlock Text="▼" FontSize="9" VerticalAlignment="Center" Margin="4,0,0,0" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </uiLayout:WorkspaceHeader.ActionContent>
+            </uiLayout:WorkspaceHeader>
+        </uiLayout:WorkspaceTemplate.HeaderContent>
+
+        <!-- 2. DEDICATED WORKSPACE TOOLBAR (WORKSPACE TOOLS ONLY) -->
+        <uiLayout:WorkspaceTemplate.ToolbarContent>
+            <uiLayout:WorkspaceToolbar>
+                <!-- Workspace Action Tools -->
+                <uiLayout:WorkspaceToolbar.ActionContent>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="⟳ Refresh"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding SearchCommand}"
+                                Height="32" Padding="12,4" Margin="0,0,8,0"
+                                AutomationProperties.Name="Refresh registry button" />
+                        <Button Content="📤 Export"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding ExportMpiCommand}"
+                                Height="32" Padding="12,4" Margin="0,0,8,0"
+                                AutomationProperties.Name="Export roster button" />
+                        <Button Content="🖨️ Print"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Height="32" Padding="12,4" Margin="0,0,8,0"
+                                AutomationProperties.Name="Print patient cards button" />
+                        <Button Content="🔍 Advanced Search"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Height="32" Padding="12,4" Margin="0,0,8,0"
+                                AutomationProperties.Name="Advanced search button" />
+                        <Button Content="📥 Import"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Height="32" Padding="12,4" Margin="0,0,8,0"
+                                AutomationProperties.Name="Import button" />
+                        <Button Content="⋯ More"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Height="32" Padding="12,4"
+                                AutomationProperties.Name="More actions button" />
+                    </StackPanel>
+                </uiLayout:WorkspaceToolbar.ActionContent>
+
+                <!-- Left Security Context Badge -->
+                <uiLayout:WorkspaceToolbar.InfoContent>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⚡ Security Context:" Style="{StaticResource CaptionStyle}" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <Border Background="{StaticResource BrushInfoBg}" BorderBrush="{StaticResource BrushInfoBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusSmall}" Padding="8,4">
+                            <TextBlock Text="HIPAA Privacy Vault Active | Break-the-Glass Audit Level 3" FontSize="11" Foreground="{StaticResource BrushInfoForeground}" FontWeight="SemiBold" />
+                        </Border>
+                    </StackPanel>
+                </uiLayout:WorkspaceToolbar.InfoContent>
+            </uiLayout:WorkspaceToolbar>
+        </uiLayout:WorkspaceTemplate.ToolbarContent>
+
+        <!-- 3. MAIN WORKSTATION SURFACE (DYNAMIC FULL HEIGHT EXPANSION) -->
+        <uiLayout:WorkspaceTemplate.Content>
+            <Border Padding="24">
+                <Grid>
+                <Grid.RowDefinitions>
+                    <!-- Section 1: KPI Cards -->
+                    <RowDefinition Height="Auto" />
+                    <!-- Section 2: Search Workbench -->
+                    <RowDefinition Height="Auto" />
+                    <!-- Section 3: DataGrid Stretch Fill (Height="*") -->
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- SECTION 1: PATIENT OVERVIEW (KPI CARDS) -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,16">
+                    <uiDisplay:SectionHeader Title="PATIENT OVERVIEW" Description="Executive KPI Metrics &amp; Hospital Registry Summary" ShowDivider="True" />
+
+                    <UniformGrid Columns="6" Margin="0,4,0,0">
+                        <controls:KpiCard Title="Total Patients"
+                                          Value="{Binding TotalPatientsCount, StringFormat=\{0:N0\} Records, FallbackValue='18,542 Records'}"
+                                          Subtext="▲ +2.3% vs last month"
+                                          Icon="👥"
+                                          Margin="0,0,10,0" />
+
+                        <controls:KpiCard Title="Registered Today"
+                                          Value="{Binding RegisteredTodayCount, StringFormat=\{0\} Patients, FallbackValue='28 Patients'}"
+                                          Subtext="Verified ID &amp; Biometrics"
+                                          Icon="📋"
+                                          Margin="0,0,10,0" />
+
+                        <controls:KpiCard Title="Active Inpatients"
+                                          Value="{Binding ActivePatientsCount, StringFormat=\{0:N0\} Beds, FallbackValue='342 Beds'}"
+                                          Subtext="84.2% Hospital Occupancy"
+                                          Icon="🛏️"
+                                          Margin="0,0,10,0" />
+
+                        <controls:KpiCard Title="Confidential / VIP"
+                                          Value="{Binding ConfidentialPatientsCount, StringFormat=\{0\} Records, FallbackValue='126 Records'}"
+                                          Subtext="Restricted access log"
+                                          Icon="🔒"
+                                          Margin="0,0,10,0" />
+
+                        <controls:KpiCard Title="Duplicate Candidates"
+                                          Value="4 Flagged"
+                                          Subtext="MPI merge queue"
+                                          Icon="⚠️"
+                                          Margin="0,0,10,0" />
+
+                        <controls:KpiCard Title="HIPAA Audit Level"
+                                          Value="100% Active"
+                                          Subtext="Strict access log OK"
+                                          Icon="🛡️" />
+                    </UniformGrid>
+                </StackPanel>
+
+                <!-- SECTION 2: PATIENT SEARCH (SEARCH WORKBENCH) -->
+                <StackPanel Grid.Row="1" Margin="0,0,0,16">
+                    <uiDisplay:SectionHeader Title="PATIENT SEARCH" Description="Multi-criteria Identity &amp; Demographic Search Workbench" ShowDivider="True" />
+
+                    <Border Style="{StaticResource ElevatedCardStyle}" Padding="16" Margin="0,4,0,0">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2.5*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="1.5*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="1.5*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="1.2*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Patient Name / MRN Search -->
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="PATIENT NAME / MRN / ID" Style="{StaticResource CaptionStyle}" Margin="0,0,0,4" />
+                                    <TextBox Style="{StaticResource ModernTextBoxStyle}"
+                                             Text="{Binding SearchFilter, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.Name="Search by name or MRN" />
+                                </StackPanel>
+
+                                <!-- Phone Search -->
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="CONTACT PHONE NUMBER" Style="{StaticResource CaptionStyle}" Margin="0,0,0,4" />
+                                    <TextBox Style="{StaticResource ModernTextBoxStyle}"
+                                             Text="{Binding PhoneFilter, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.Name="Search by phone" />
+                                </StackPanel>
+
+                                <!-- Gender Dropdown Filter -->
+                                <StackPanel Grid.Column="4">
+                                    <TextBlock Text="GENDER FILTER" Style="{StaticResource CaptionStyle}" Margin="0,0,0,4" />
+                                    <ComboBox Height="36" Padding="8,6" SelectedValue="{Binding SelectedGender, Mode=TwoWay}" SelectedValuePath="Tag" AutomationProperties.Name="Gender filter dropdown">
+                                        <ComboBoxItem Content="ALL GENDERS" Tag="ALL" IsSelected="True" />
+                                        <ComboBoxItem Content="Male" Tag="Male" />
+                                        <ComboBoxItem Content="Female" Tag="Female" />
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <!-- Status Dropdown Filter -->
+                                <StackPanel Grid.Column="6">
+                                    <TextBlock Text="PATIENT STATUS" Style="{StaticResource CaptionStyle}" Margin="0,0,0,4" />
+                                    <ComboBox Height="36" Padding="8,6" SelectedValue="{Binding SelectedStatus, Mode=TwoWay}" SelectedValuePath="Tag" AutomationProperties.Name="Status filter dropdown">
+                                        <ComboBoxItem Content="ALL STATUSES" Tag="ALL" IsSelected="True" />
+                                        <ComboBoxItem Content="Active" Tag="Active" />
+                                        <ComboBoxItem Content="Inpatient" Tag="Inpatient" />
+                                        <ComboBoxItem Content="Confidential" Tag="Confidential" />
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <!-- Search Execute Button -->
+                                <StackPanel Grid.Column="8" Orientation="Horizontal" VerticalAlignment="Bottom">
+                                    <Button Content="🔍 Search Workbench"
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            Command="{Binding SearchCommand}"
+                                            Height="36" Padding="16,4"
+                                            AutomationProperties.Name="Execute patient search button" />
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Quick Filter Chips Bar -->
+                            <Border BorderBrush="{StaticResource BrushBorderLight}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Quick Filters:" Style="{StaticResource CaptionStyle}" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0" />
+
+                                    <Border Background="{StaticResource BrushPrimaryLight}" CornerRadius="{StaticResource RadiusSmall}" Padding="10,4" Margin="0,0,8,0" Cursor="Hand">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="All Patients " FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource BrushPrimary}" />
+                                            <TextBlock Text="(18,542)" FontSize="11" Foreground="{StaticResource BrushPrimary}" FontWeight="Bold" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Background="{StaticResource BrushCanvasBg}" CornerRadius="{StaticResource RadiusSmall}" Padding="10,4" Margin="0,0,8,0" Cursor="Hand">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Today's Registrations " FontSize="11" Foreground="{StaticResource BrushTextSecondary}" />
+                                            <TextBlock Text="(28)" FontSize="11" Foreground="{StaticResource BrushSuccessForeground}" FontWeight="Bold" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Background="{StaticResource BrushCanvasBg}" CornerRadius="{StaticResource RadiusSmall}" Padding="10,4" Margin="0,0,8,0" Cursor="Hand">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="VIP / Restricted " FontSize="11" Foreground="{StaticResource BrushTextSecondary}" />
+                                            <TextBlock Text="(126)" FontSize="11" Foreground="{StaticResource BrushWarningForeground}" FontWeight="Bold" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Background="{StaticResource BrushCanvasBg}" CornerRadius="{StaticResource RadiusSmall}" Padding="10,4" Margin="0,0,8,0" Cursor="Hand">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Active Inpatients " FontSize="11" Foreground="{StaticResource BrushTextSecondary}" />
+                                            <TextBlock Text="(342)" FontSize="11" Foreground="{StaticResource BrushPrimary}" FontWeight="Bold" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- SECTION 3: PATIENT REGISTRY (STRETCH FILL DATAGRID - CONSUMES REMAINING HEIGHT) -->
+                <Grid Grid.Row="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <uiDisplay:SectionHeader Grid.Row="0" Title="PATIENT REGISTRY" Description="Enterprise DataGrid &amp; Details Inspector" Badge="18,542 Patients" ShowDivider="True" />
+
+                    <!-- Main Workstation Layout (DataGrid + Inspector Drawer) -->
+                    <Grid Grid.Row="1" Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <!-- Center Panel: Enterprise DataGrid (Stretches to fill available space) -->
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <!-- Right Panel: Patient Profile Specification Drawer (Fixed 340px) -->
+                            <ColumnDefinition Width="340" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Center DataGrid Container -->
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Style="{StaticResource ElevatedCardStyle}" Padding="0">
+                                <DataGrid ItemsSource="{Binding Patients}"
+                                          SelectedItem="{Binding SelectedPatient, Mode=TwoWay}"
+                                          Style="{StaticResource ModernDataGridStyle}"
+                                          EnableRowVirtualization="True"
+                                          EnableColumnVirtualization="True"
+                                          AutomationProperties.Name="Master Patient Index DataGrid">
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn Header="MRN ID" Width="130">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="{StaticResource BrushCanvasBg}" CornerRadius="{StaticResource RadiusSmall}" Padding="6,2" HorizontalAlignment="Left">
+                                                        <TextBlock Text="{Binding Mrn}" FontWeight="SemiBold" Foreground="{StaticResource BrushPrimary}" FontSize="11" />
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTemplateColumn Header="Patient Name" Width="*">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <Border Width="24" Height="24" CornerRadius="12" Background="{StaticResource BrushPrimaryLight}" Margin="0,0,8,0">
+                                                            <TextBlock Text="👤" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                        </Border>
+                                                        <TextBlock Text="{Binding FullName}" Style="{StaticResource LabelStyle}" VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+
+                                        <DataGridTextColumn Header="Gender" Binding="{Binding Gender}" Width="80" />
+                                        <DataGridTextColumn Header="Date of Birth" Binding="{Binding DateOfBirth, StringFormat=\{0:yyyy-MM-dd\}}" Width="110" />
+                                        <DataGridTextColumn Header="Contact Phone" Binding="{Binding ContactPhone}" Width="130" />
+
+                                        <DataGridTemplateColumn Header="Status Badge" Width="110">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <controls:StatusBadge Text="{Binding Status}" StatusType="{Binding Status}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Border>
+
+                            <!-- Pagination Control Footer -->
+                            <Border Grid.Row="1" Background="{StaticResource BrushSurfaceWhite}" BorderBrush="{StaticResource BrushBorderLight}" BorderThickness="1,0,1,1" CornerRadius="0,0,8,8" Padding="16,8">
+                                <DockPanel LastChildFill="True">
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="Showing " Style="{StaticResource CaptionStyle}" />
+                                        <TextBlock Text="1–20 " FontWeight="Bold" Style="{StaticResource CaptionStyle}" Foreground="{StaticResource BrushTextPrimary}" />
+                                        <TextBlock Text="of " Style="{StaticResource CaptionStyle}" />
+                                        <TextBlock Text="{Binding TotalCount, StringFormat=\{0:N0\}, FallbackValue='18,542'}" FontWeight="Bold" Style="{StaticResource CaptionStyle}" Foreground="{StaticResource BrushPrimary}" />
+                                        <TextBlock Text=" Patients" Style="{StaticResource CaptionStyle}" />
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                        <Button Content="◀ Previous"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Command="{Binding PreviousPageCommand}"
+                                                Height="28" Padding="10,2" FontSize="11" Margin="0,0,8,0"
+                                                AutomationProperties.Name="Previous page button" />
+
+                                        <Border Background="{StaticResource BrushPrimary}" CornerRadius="{StaticResource RadiusSmall}" Padding="8,2" Margin="0,0,4,0">
+                                            <TextBlock Text="{Binding CurrentPage}" Foreground="#FFFFFF" FontWeight="Bold" FontSize="11" />
+                                        </Border>
+
+                                        <Button Content="Next ▶"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Command="{Binding NextPageCommand}"
+                                                Height="28" Padding="10,2" FontSize="11"
+                                                AutomationProperties.Name="Next page button" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Right Panel: Patient Specification Drawer / Card -->
+                        <Border Grid.Column="2" Style="{StaticResource ElevatedCardStyle}">
+                            <StackPanel>
+                                <uiDisplay:SectionHeader Title="SELECTED DEMOGRAPHICS" ShowDivider="True" />
+
+                                <!-- Patient Photo Header -->
+                                <Border Background="{StaticResource BrushCanvasBg}" CornerRadius="{StaticResource RadiusMedium}" Padding="12" Margin="0,4,0,12">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <Border Width="56" Height="56" CornerRadius="28" Background="{StaticResource BrushPrimaryLight}" Margin="0,0,0,8" HorizontalAlignment="Center">
+                                            <TextBlock Text="👤" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <TextBlock Text="{Binding SelectedPatient.FullName, FallbackValue='David Miller'}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Center" />
+                                        <TextBlock Text="{Binding SelectedPatient.Mrn, StringFormat=MRN: \{0\}, FallbackValue='PAT-2026-000452'}" Style="{StaticResource CaptionStyle}" Foreground="{StaticResource BrushPrimary}" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Details Grid -->
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="Date of Birth:" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding SelectedPatient.DateOfBirth, StringFormat=\{0:yyyy-MM-dd\}, FallbackValue='1978-05-14'}" Style="{StaticResource CaptionStyle}" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="Gender:" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding SelectedPatient.Gender, FallbackValue='Male'}" Style="{StaticResource CaptionStyle}" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,6">
+                                    <TextBlock Text="Phone Contact:" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="{Binding SelectedPatient.ContactPhone, FallbackValue='+1 (555) 234-5678'}" Style="{StaticResource LabelStyle}" Foreground="{StaticResource BrushTextPrimary}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,14">
+                                    <TextBlock Text="HIPAA Record Status:" Style="{StaticResource CaptionStyle}" HorizontalAlignment="Left" />
+                                    <TextBlock Text="Active &amp; Verified ✓" FontWeight="SemiBold" Foreground="{StaticResource BrushSuccessForeground}" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <Button Content="📂 View Clinical EMR Chart"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Command="{Binding ViewProfileCommand}"
+                                        Height="36" HorizontalAlignment="Stretch"
+                                        AutomationProperties.Name="View full EMR chart button" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+                </Grid>
+            </Border>
+        </uiLayout:WorkspaceTemplate.Content>
+    </uiLayout:WorkspaceTemplate>
+</UserControl>
