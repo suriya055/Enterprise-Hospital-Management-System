@@ -15,6 +15,9 @@ public partial class NavigationItemControl : UserControl
     public static readonly DependencyProperty IsSelectedProperty =
         DependencyProperty.Register(nameof(IsSelected), typeof(bool), typeof(NavigationItemControl), new PropertyMetadata(false));
 
+    public static readonly DependencyProperty IsExpandedProperty =
+        DependencyProperty.Register(nameof(IsExpanded), typeof(bool), typeof(NavigationItemControl), new PropertyMetadata(true));
+
     public static readonly DependencyProperty CommandProperty =
         DependencyProperty.Register(nameof(Command), typeof(ICommand), typeof(NavigationItemControl), new PropertyMetadata(null));
 
@@ -42,6 +45,12 @@ public partial class NavigationItemControl : UserControl
     {
         get => (bool)GetValue(IsSelectedProperty);
         set => SetValue(IsSelectedProperty, value);
+    }
+
+    public bool IsExpanded
+    {
+        get => (bool)GetValue(IsExpandedProperty);
+        set => SetValue(IsExpandedProperty, value);
     }
 
     public ICommand Command

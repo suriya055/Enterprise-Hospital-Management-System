@@ -55,30 +55,80 @@
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
 
-      <!-- Healthcare Navigation Sidebar (210px Expanded / 56px Collapsed) -->
+      <!-- Healthcare Navigation Sidebar (240px Expanded / 64px Collapsed) -->
       <Border Grid.Column="0"
+              x:Name="SidebarBorder"
               Background="{StaticResource BrushSidebarGradient}"
               BorderBrush="{StaticResource BrushSidebarBorder}"
               BorderThickness="0,0,1,0"
               Visibility="{Binding IsAuthenticated, Converter={StaticResource BoolToVisConverter}}">
         <Border.Style>
           <Style TargetType="Border">
-            <Setter Property="Width" Value="210" />
+            <Setter Property="Width" Value="240" />
             <Style.Triggers>
               <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="False">
-                <Setter Property="Width" Value="56" />
+                <DataTrigger.EnterActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetProperty="Width"
+                                       To="64"
+                                       Duration="0:0:0.200">
+                        <DoubleAnimation.EasingFunction>
+                          <CubicEase EasingMode="EaseInOut" />
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetProperty="Width"
+                                       To="240"
+                                       Duration="0:0:0.200">
+                        <DoubleAnimation.EasingFunction>
+                          <CubicEase EasingMode="EaseInOut" />
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </DataTrigger.ExitActions>
               </DataTrigger>
             </Style.Triggers>
           </Style>
         </Border.Style>
 
-        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-          <StackPanel Margin="8,12">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <ScrollViewer.Style>
+            <Style TargetType="ScrollViewer">
+              <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="False">
+                  <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </ScrollViewer.Style>
+
+          <StackPanel>
+            <StackPanel.Style>
+              <Style TargetType="StackPanel">
+                <Setter Property="Margin" Value="10,12" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="False">
+                    <Setter Property="Margin" Value="4,12" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </StackPanel.Style>
+
             <ItemsControl ItemsSource="{Binding NavigationGroups}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate>
                   <!-- Modular Navigation Section Header -->
-                  <uiNav:NavigationSection CategoryTitle="{Binding CategoryName}" CategoryIcon="{Binding CategoryIcon}">
+                  <uiNav:NavigationSection CategoryTitle="{Binding CategoryName}"
+                                           CategoryIcon="{Binding CategoryIcon}"
+                                           IsExpanded="{Binding DataContext.IsSidebarExpanded, RelativeSource={RelativeSource AncestorType=UserControl}}">
                     <!-- Group Modules -->
                     <ItemsControl ItemsSource="{Binding Items}">
                       <ItemsControl.ItemTemplate>
@@ -86,6 +136,7 @@
                           <uiNav:NavigationItemControl Title="{Binding Title}"
                                                        Icon="{Binding Icon}"
                                                        IsSelected="{Binding IsSelected}"
+                                                       IsExpanded="{Binding DataContext.IsSidebarExpanded, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                        Command="{Binding NavigateCommand}"
                                                        CommandParameter="{Binding WorkspaceId}" />
                         </DataTemplate>

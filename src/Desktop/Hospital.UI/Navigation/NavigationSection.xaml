@@ -1,28 +1,41 @@
 <UserControl x:Class="Hospital.UI.Navigation.NavigationSection"
-              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-              x:Name="SectionRoot">
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="SectionRoot">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </UserControl.Resources>
+
     <StackPanel Margin="0,4,0,8">
-        <!-- Uppercase Category Header Title -->
-        <Border BorderBrush="{StaticResource BrushSidebarBorder}"
-                BorderThickness="0,0,0,1"
-                Padding="4,2,4,6"
-                Margin="0,4,0,6">
-            <DockPanel LastChildFill="True">
-                <TextBlock Text="{Binding CategoryIcon, ElementName=SectionRoot}"
-                           FontSize="11"
-                           Margin="0,0,6,0"
-                           DockPanel.Dock="Left"
-                           VerticalAlignment="Center" />
-                <TextBlock Text="{Binding CategoryTitle, ElementName=SectionRoot}"
-                           Foreground="{StaticResource BrushTextMuted}"
-                           FontSize="10"
-                           FontWeight="Bold"
-                           VerticalAlignment="Center" />
-            </DockPanel>
+        <!-- Expanded Category Header Label (CLINICAL, FINANCIAL, OPERATIONS, ANALYTICS) -->
+        <Border Padding="16,10,12,4"
+                Visibility="{Binding IsExpanded, ElementName=SectionRoot, Converter={StaticResource BoolToVis}}">
+            <TextBlock Text="{Binding CategoryTitle, ElementName=SectionRoot}"
+                       FontSize="11"
+                       FontWeight="SemiBold"
+                       Foreground="#FFFFFF"
+                       Opacity="0.60"
+                       TextTrimming="CharacterEllipsis" />
         </Border>
 
-        <!-- Sub-Items Slot -->
+        <!-- Collapsed Category Separator Line -->
+        <Border Height="1"
+                Background="#1E4963"
+                Margin="8,8,8,8"
+                Opacity="0.8">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsExpanded, ElementName=SectionRoot}" Value="False">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+        </Border>
+
+        <!-- Sub-Items Content Slot -->
         <ContentPresenter Content="{Binding Content, ElementName=SectionRoot}" />
     </StackPanel>
 </UserControl>

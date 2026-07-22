@@ -99,7 +99,7 @@
 
                 <!-- SECTION 1: PATIENT OVERVIEW (KPI CARDS) -->
                 <StackPanel Grid.Row="0" Margin="0,0,0,16">
-                    <uiDisplay:SectionHeader Title="PATIENT OVERVIEW" Description="Executive KPI Metrics &amp; Hospital Registry Summary" ShowDivider="True" />
+                    <uiDisplay:SectionHeader Title="Patient Overview" Description="Executive KPI Metrics &amp; Hospital Registry Summary" ShowDivider="True" />
 
                     <UniformGrid Columns="6" Margin="0,4,0,0">
                         <controls:KpiCard Title="Total Patients"
@@ -141,8 +141,8 @@
 
                 <!-- SECTION 2: PATIENT SEARCH (SEARCH WORKBENCH) -->
                 <StackPanel Grid.Row="1" Margin="0,0,0,16">
-                    <uiDisplay:SectionHeader Title="PATIENT SEARCH" Description="Multi-criteria Identity &amp; Demographic Search Workbench" ShowDivider="True" />
-
+                    <uiDisplay:SectionHeader Title="Patient Search" Description="Multi-criteria Identity &amp; Demographic Search Workbench" ShowDivider="True" />
+                    
                     <Border Style="{StaticResource ElevatedCardStyle}" Padding="16" Margin="0,4,0,0">
                         <StackPanel>
                             <Grid Margin="0,0,0,12">
@@ -250,7 +250,7 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <uiDisplay:SectionHeader Grid.Row="0" Title="PATIENT REGISTRY" Description="Enterprise DataGrid &amp; Details Inspector" Badge="18,542 Patients" ShowDivider="True" />
+                    <uiDisplay:SectionHeader Grid.Row="0" Title="Patient Registry" Description="Enterprise DataGrid &amp; Details Inspector" Badge="18,542 Patients" ShowDivider="True" />
 
                     <!-- Main Workstation Layout (DataGrid + Inspector Drawer) -->
                     <Grid Grid.Row="1" Margin="0,4,0,0">
@@ -350,7 +350,7 @@
                         <!-- Right Panel: Patient Specification Drawer / Card -->
                         <Border Grid.Column="2" Style="{StaticResource ElevatedCardStyle}">
                             <StackPanel>
-                                <uiDisplay:SectionHeader Title="SELECTED DEMOGRAPHICS" ShowDivider="True" />
+                                <uiDisplay:SectionHeader Title="Selected Demographics" ShowDivider="True" />
 
                                 <!-- Patient Photo Header -->
                                 <Border Background="{StaticResource BrushCanvasBg}" CornerRadius="{StaticResource RadiusMedium}" Padding="12" Margin="0,4,0,12">

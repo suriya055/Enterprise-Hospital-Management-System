@@ -141,15 +141,15 @@ public sealed class ShellViewModel : ViewModelBase
 
         IReadOnlyList<ModuleDefinition> registeredModules = moduleRegistry.GetModules();
 
-        var clinicalGroup = new NavigationGroupViewModel("Clinical", "🩺");
-        var diagnosticsGroup = new NavigationGroupViewModel("Diagnostics", "🧪");
-        var financialGroup = new NavigationGroupViewModel("Financial", "💳");
-        var operationsGroup = new NavigationGroupViewModel("Operations", "⚙️");
-        var commsGroup = new NavigationGroupViewModel("Communication", "🔔");
-        var analyticsGroup = new NavigationGroupViewModel("Analytics", "📈");
-        var adminGroup = new NavigationGroupViewModel("Administration", "🔐");
+        var dashboardGroup = new NavigationGroupViewModel(string.Empty, "🏠");
+        var clinicalGroup = new NavigationGroupViewModel("CLINICAL CARE", "🩺");
+        var diagnosticsGroup = new NavigationGroupViewModel("DIAGNOSTICS", "🧪");
+        var financialGroup = new NavigationGroupViewModel("FINANCIAL", "💰");
+        var opsGroup = new NavigationGroupViewModel("HOSPITAL OPERATIONS", "⚙️");
+        var adminGroup = new NavigationGroupViewModel("ADMINISTRATION", "🔐");
+        var systemGroup = new NavigationGroupViewModel("SYSTEM", "🔔");
 
-        foreach (ModuleDefinition module in registeredModules)
+        foreach (ModuleDefinition module in registeredModules.OrderBy(m => m.Order))
         {
             if (!module.IsVisible)
             {
@@ -172,6 +172,12 @@ public sealed class ShellViewModel : ViewModelBase
             string categoryUpper = module.Category?.Trim().ToUpperInvariant() ?? string.Empty;
             switch (categoryUpper)
             {
+                case "DASHBOARD":
+                case "OVERVIEW":
+                case "":
+                    dashboardGroup.Items.Add(item);
+                    break;
+                case "CLINICAL CARE":
                 case "CLINICAL":
                     clinicalGroup.Items.Add(item);
                     break;
@@ -181,22 +187,27 @@ public sealed class ShellViewModel : ViewModelBase
                 case "FINANCIAL":
                     financialGroup.Items.Add(item);
                     break;
+                case "HOSPITAL OPERATIONS":
                 case "OPERATIONS":
-                    operationsGroup.Items.Add(item);
-                    break;
-                case "COMMUNICATION":
-                    commsGroup.Items.Add(item);
-                    break;
-                case "ANALYTICS":
-                    analyticsGroup.Items.Add(item);
+                    opsGroup.Items.Add(item);
                     break;
                 case "ADMINISTRATION":
+                case "ADMIN":
                     adminGroup.Items.Add(item);
                     break;
+                case "SYSTEM":
+                case "COMMUNICATION":
+                    systemGroup.Items.Add(item);
+                    break;
                 default:
-                    clinicalGroup.Items.Add(item);
+                    opsGroup.Items.Add(item);
                     break;
             }
+        }
+
+        if (dashboardGroup.Items.Count > 0)
+        {
+            NavigationGroups.Add(dashboardGroup);
         }
 
         if (clinicalGroup.Items.Count > 0)
@@ -214,24 +225,19 @@ public sealed class ShellViewModel : ViewModelBase
             NavigationGroups.Add(financialGroup);
         }
 
-        if (operationsGroup.Items.Count > 0)
+        if (opsGroup.Items.Count > 0)
         {
-            NavigationGroups.Add(operationsGroup);
-        }
-
-        if (commsGroup.Items.Count > 0)
-        {
-            NavigationGroups.Add(commsGroup);
-        }
-
-        if (analyticsGroup.Items.Count > 0)
-        {
-            NavigationGroups.Add(analyticsGroup);
+            NavigationGroups.Add(opsGroup);
         }
 
         if (adminGroup.Items.Count > 0)
         {
             NavigationGroups.Add(adminGroup);
+        }
+
+        if (systemGroup.Items.Count > 0)
+        {
+            NavigationGroups.Add(systemGroup);
         }
     }
 
